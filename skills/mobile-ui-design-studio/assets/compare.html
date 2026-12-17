@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Compare · Mobile UI Design Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:24px;font:16px/1.5 system-ui;color:#192e28;background:#f6f6f1}
+h1{font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;margin:0}p{margin:4px 0 18px;color:#496259}
+header,.files,#images{display:flex;gap:16px;align-items:start;justify-content:space-between}
+.files label{flex:1;min-width:0;padding:12px;background:white;border:1px solid #cad5cb;border-radius:12px}
+input{max-width:100%;display:block;margin-top:8px;accent-color:#126548}small{display:block;margin-top:6px}
+button{font:inherit;font-weight:600;color:#fff;background:#11634b;border:0;padding:8px 15px;border-radius:24px;cursor:pointer}
+button:disabled{background:#67716e;cursor:default}#status{margin:14px 0}
+#images{justify-content:center}img{width:calc(50% - 8px);height:auto;max-width:440px;box-shadow:0 4px 24px #15231913}
+#images.layer{display:grid;grid-template-columns:min(100%,440px);position:relative}
+.layer img{width:100%;grid-area:1/1}.layer #actual{opacity:var(--alpha,.5)}
+#control{margin:0 auto 16px;max-width:440px}input[type=range]{width:100%}
+[hidden]{display:none!important}
+@media(max-width:620px){.files{display:grid;grid-template-columns:100%}body{padding:16px}header{align-items:center}}
+</style>
+<header><h1>Compare screens</h1><button id="reset">Clear</button></header>
+<p>Local files only · PNG, JPEG or WebP · 图片仅在本机对比</p>
+<div class="files">
+<label>Reference · 设计稿<input type="file" accept="image/png,image/jpeg,image/webp"><small></small></label>
+<label>Implementation · 实现截图<input type="file" accept="image/png,image/jpeg,image/webp"><small></small></label>
+</div>
+<p id="status" role="status">Choose two screenshots · 请选择两张图片</p>
+<div id="control" hidden>
+<button id="mode">Overlay · 叠加</button>
+<label hidden id="opacity">Implementation · 实现截图 <output>50%</output>
+<input aria-label="Implementation opacity" type="range" min="0" max="100" value="50"></label>
+</div>
+<div id="images">
+<img hidden alt="Reference">
+<img hidden id="actual" alt="Implementation">
+</div>
+<script>
+const byId = id => document.getElementById(id)
+const images = byId('images'), control = byId('control'), mode = byId('mode')
+const opacityBox = byId('opacity'), slider = opacityBox.querySelector('input')
+const inputs = [...document.querySelectorAll('input[type=file]')]
+const frames = [...images.querySelectorAll('img')]
+const revisions = [0, 0]
+
+function opacity() {
+  images.style.setProperty('--alpha', slider.value / 100)
+  document.querySelector('output').textContent = slider.value + '%'
+}
+function overlay(on) {
+  images.classList.toggle('layer', on)
+  opacityBox.hidden = !on
+  mode.textContent = on ? 'Side by side · 并排' : 'Overlay · 叠加'
+}
+function refresh() {
+  overlay(false)
+  slider.value = 50
+  opacity()
+  const [a, b] = frames
+  const ready = !a.hidden && !b.hidden
+  const same = ready && a.naturalWidth * b.naturalHeight === b.naturalWidth * a.naturalHeight
+  control.hidden = !same
+  byId('status').textContent = !ready ? 'Choose two screenshots · 请选择两张图片'
+    : !same ? 'Different aspect ratios · 比例不同，仅并排显示'
+    : a.naturalWidth !== b.naturalWidth ? 'Scaled to equal width · 已按等宽缩放'
+    : 'Same dimensions · 尺寸一致'
+}
+function clearFrame(i) {
+  revisions[i]++
+  const frame = frames[i]
+  if (frame.src) URL.revokeObjectURL(frame.src)
+  frame.removeAttribute('src')
+  frame.hidden = true
+  inputs[i].nextElementSibling.textContent = ''
+}
+inputs.forEach((input, i) => input.onchange = async () => {
+  clearFrame(i)
+  refresh()
+  const version = revisions[i], file = input.files[0], frame = frames[i]
+  if (!file) return
+  try {
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw Error()
+    frame.src = URL.createObjectURL(file)
+    await frame.decode()
+    if (version !== revisions[i]) return
+    frame.hidden = false
+    input.nextElementSibling.textContent = frame.naturalWidth + ' × ' + frame.naturalHeight + ' px'
+  } catch {
+    if (version !== revisions[i]) return
+    clearFrame(i)
+    input.value = ''
+    input.nextElementSibling.textContent = 'Invalid image · 无法读取图片'
+  }
+  refresh()
+})
+slider.oninput = opacity
+mode.onclick = () => overlay(opacityBox.hidden)
+byId('reset').onclick = () => {
+  inputs.forEach((input, i) => { input.value = ''; clearFrame(i) })
+  refresh()
+}
+</script>
+</html>

@@ -1,0 +1,10 @@
+.DS_Store
+.dart_tool/
+build/
+.pub/
+.flutter-plugins*
+pubspec.lock
+.idea/
+node_modules/
+*.xcuserstate
+xcuserdata/
