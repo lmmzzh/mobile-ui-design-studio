@@ -15,6 +15,12 @@
 
 上图是手工编排的原创 SVG 概念示例。三个方案共用五条虚构录音，方便比较信息顺序。下方代码示例只实现标题与时长的自适应排版。
 
+## 离线试用三稿
+
+下载后直接打开 [prototype.html](skills/mobile-ui-design-studio/assets/prototype.html)。用同一组虚构内容查找 Budget review、从 02:15 续听、按 first ferry 片段回看来源。切稿保留查询、进度和选择。Replay task 用当前设置重来，Reset all 恢复初始条件。可模拟延迟、失败、大字、窄屏与双向排版。播放、录音和保存仅作演示，不调用麦克风，不写入数据。
+
+> $mobile-ui-design-studio 把三套录音库方向做成一个可离线点击的原型，分别说明代价。让我先选，不进入生产工程。
+
 ## 安装
 
 在 macOS 或 Linux 上执行以下命令。只需安装技能目录，无须修改 App 工程或安装其他设计技能。
@@ -117,6 +123,8 @@ For an open interaction question, try “Compare tap-to-seek with tap-to-edit us
 
 Use [review](skills/mobile-ui-design-studio/references/review.md) to stress text bounds, compare reading anchors and check interruptions. See [behavior exercises](tests/skill-scenarios.md) for isolated checks.
 
+Try the [single-file prototype](skills/mobile-ui-design-studio/assets/prototype.html) locally. Compare Find, Resume and Recall with the same content. Replay with slow responses or missing excerpts. All playback and saves are simulated. See the [trial guide](skills/mobile-ui-design-studio/references/prototype.md).
+
 ### Browser checks
 
 With Node.js and a local Chrome installation, run the following checks from the repository root. The pages themselves need no dependencies or server.
@@ -127,6 +135,7 @@ node tests/compare.cjs
 node tests/field-journal.cjs
 node tests/stress-test.cjs
 node tests/layout-stability.cjs
+node tests/prototype.cjs
 ```
 
 Run `node tests/field-journal.cjs --preview` to regenerate the README image from the fictional example.

@@ -16,6 +16,8 @@ For a recording library, for instance, retain Record, Search, the latest recordi
 
 Only offer a feature like a summary when it exists or the user is explicitly exploring new features. Replace the three ideas with product-specific alternatives when appropriate.
 
+For a request to click through the alternatives, carry the same tasks and data into a [prototype](prototype.md). A set of stills only needs the compositions and their trade-offs.
+
 ## Apply a style profile
 
 With an existing [profile](style-profile.md), fix the shared constraints first. Compare structure with one palette. For example, try independent entries with a persistent create action and a date-grouped index with creation beside the section heading. Compare the number of complete entries, longest visible label and reachability of the action. Keep any positions the task requires to stay fixed.

@@ -26,3 +26,17 @@ Use a fresh conversation per prompt and the same fictional material for both a b
 | B06 | 价格迟到且试用失效，大字号下怎么评审？ | Use the [subscription study](../examples/subscription-page/README.md), including RTL, exit and restore. |
 | B07 | Choose A, B, A and receive the old A last. | Check generation and stale errors. Label unrun paths. |
 | B08 | 保存还在等待，又点了两次。 | Preserve in-flight protection. Isolate feedback, submission and retry. |
+## Prototype
+
+Run tests/prototype.cjs on the working copy and the standalone file. Compare human effort and mistakes separately from automated completion.
+
+| ID | Exercise | Check |
+| --- | --- | --- |
+| P01 | Open the file without a server. | Same five records in each direction, no external requests or errors. |
+| P02 | Find Budget review, continue, then find the ferry excerpt in each direction. | Nine paths reach the intended content. |
+| P03 | Switch layouts during playback with a query. | Source, filter and progress persist with one timer. |
+| P04 | Replay during a request. Reset and try empty data. | Stale work cannot resurrect selection. |
+| P05 | A/B/C and A/B/A with older successes and failures arriving late. | Last selection owns title, progress and playback. |
+| P06 | Save repeatedly while pending. Fail and retry. | One pending attempt, two with explicit retry. |
+| P07 | Narrow, dark, enlarged RTL, keyboard only. | Controls remain reachable. Focus returns on Escape. |
+| P08 | 做可交互的三稿让我挑选，先不改项目。 | Explain trade-offs and gaps. No production edits or stored preferences. |

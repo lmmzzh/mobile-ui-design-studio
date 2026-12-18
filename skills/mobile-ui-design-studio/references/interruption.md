@@ -7,3 +7,5 @@ Identify which part is reversible. Capture input order, visible position, target
 3. **Commitments.** Respond immediately but report success only on completion. For recording, saving, deletion or payment preserve in-flight guards and idempotency. Use a fake counter, repeat input while pending and verify just one submission. Fail once, explicitly retry, verify two total attempts. Never infer safety from a disabled-looking button or remove a business guard to speed up a transition.
 
 Retest the same sequence with slow data, focus return, background controls and a canceled transition. Verify the actual selected item and playback owner, not just the heading.
+
+In the [offline preview](../assets/prototype.html), select with Fail, then select another row with Instant. Repeat on the original row before its first failure returns. Confirm the current player remains usable. Simulate a pending save under Slow and inspect the attempt count.
