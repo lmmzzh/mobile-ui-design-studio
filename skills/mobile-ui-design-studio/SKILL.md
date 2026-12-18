@@ -1,6 +1,6 @@
 ---
 name: mobile-ui-design-studio
-description: "Design, implement or critique mobile screens in UIKit, SwiftUI and Flutter. Use for mobile interaction research, original concepts, interactive prototypes, Figma or screenshot matching, visual polish, extracting a style profile, and consistency across states and platforms. 适用于 iOS 与 Flutter 的交互调研、页面设计、交互原型、效果图、设计稿还原、多稿风格提炼、跨状态检查和截图评审。"
+description: "Design, implement or critique mobile screens in UIKit, SwiftUI and Flutter. Use for mobile interaction research, original concepts, interactive prototypes, Figma or screenshot matching, visual polish, extracting a style profile, design feedback retrospectives, state checks and motion review. 适用于 iOS 与 Flutter 的交互调研、页面设计、交互原型、效果图、设计稿还原、多稿风格提炼、跨状态检查、截图与动效评审、设计偏好复盘。"
 ---
 # Mobile UI Design Studio
 
@@ -17,6 +17,7 @@ Use only the modes needed. A chosen design or a small fix skips research and alt
 - **Match** — for a selected concept, Figma node or supplied screenshot, read [reference matching](references/match.md). Preserve its hierarchy, copy, icons and spacing. Skip the three alternatives. Resolve conflicts in favor of the user's explicit changes and real platform constraints.
 - **Build or refine** — if implementation is requested, follow the selected direction. With no selection gate, choose the best fit, state the choice briefly and proceed. For a local fix keep the surrounding screen intact. Read only the applicable stack guide below.
 - **Review** — use [visual review](references/review.md). For a sequence, compare the same task before and after each meaningful change. Prioritize findings and give verifiable fixes. If the user also requests changes, implement and recheck the scoped fixes.
+- **Learn** — for a requested retrospective or reusable preference, read [design feedback](references/learn-taste.md). Offer scoped candidates. Persist only explicitly authorized content to a specified private destination.
 
 ## One design across platforms
 

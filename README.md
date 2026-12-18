@@ -35,6 +35,8 @@ mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 
 如果目标目录已经存在，命令会停止复制。要先试用仓库中的版本，可在提示词里直接指定本地的 `skills/mobile-ui-design-studio/SKILL.md` 路径。
 
+更新前，先比较仓库技能目录与现有安装，保留本地定制并备份原目录到技能搜索路径以外。将完整候选目录复制到临时位置，检查入口、相对链接和两个离线工具。验证后再整体替换，不要把旧目录直接合并进新版本。如需恢复，换回完整备份。
+
 安装后重新打开 Codex 会话，输入 `$mobile-ui-design-studio`。提示词可以用中文或英文。生成图片需要宿主提供图像生成工具，读取 Figma 节点需要对应访问权限，也可以直接提供截图。
 
 ## 从一个真实任务开始
@@ -72,6 +74,12 @@ mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 可以先看同步失败，再切到恢复。警告占用了列表空间，重试紧邻提示，新增入口保持原位。滚到最后一条，检查地名和数量能否完整露出。换到 Clay 配色时，记录顺序、文字换行和按钮位置都应保持一致。
 
 [风格提炼指南](skills/mobile-ui-design-studio/references/style-profile.md) 附有可复制到提示词里的配置示例。可以只指定一项偏好，例如保留现有品牌色，沿用参考稿的分组方式。公开示例请使用虚构数据和有权发布的素材。
+
+## 复盘设计决定
+
+> $mobile-ui-design-studio 把这次关于时长换行的纠正整理成候选规则，说明依据、适用范围、例外和复测。只回复，不保存。
+
+[Learn](skills/mobile-ui-design-studio/references/learn-taste.md) 区分一次选稿、可见规律和明确偏好。写入需要用户授权具体内容并指定允许使用的私有位置。无需额外记忆服务。
 
 ## 如何工作
 
@@ -125,6 +133,10 @@ Use [review](skills/mobile-ui-design-studio/references/review.md) to stress text
 
 Try the [single-file prototype](skills/mobile-ui-design-studio/assets/prototype.html) locally. Compare Find, Resume and Recall with the same content. Replay with slow responses or missing excerpts. Try opening the details panel, dismissing it early and reopening it. Repeat with Less motion. All playback and saves are simulated. See the [trial guide](skills/mobile-ui-design-studio/references/prototype.md).
 
+For a design retrospective, ask for scoped [feedback rules](skills/mobile-ui-design-studio/references/learn-taste.md), exceptions and a recheck. Rules stay in the response unless you explicitly authorize specific content and a private destination.
+
+To update, compare the installed folder with the candidate, preserve local customizations and back up the full old folder outside skill discovery. Test a standalone copy first. Replace the complete folder and reopen Codex. Restore the backup as a unit if necessary.
+
 ### Browser checks
 
 With Node.js and a local Chrome installation, run the following checks from the repository root. The pages themselves need no dependencies or server.
@@ -139,5 +151,11 @@ node tests/prototype.cjs
 ```
 
 Run `node tests/field-journal.cjs --preview` to regenerate the README image from the fictional example.
+
+## 致谢 · Acknowledgments
+
+移动交互研究、极端数据检查、原型比较、动效评审和反馈复盘的工作方法受 [Emil Kowalski 的技能仓库](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95) 启发。这里的移动端指南、示例和离线工具独立编写。
+
+The research and review methods draw inspiration from Emil Kowalski’s skills, revision 82d613b ([upstream license](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/LICENSE)). No upstream installation is required.
 
 Created by [lmmzzh](https://github.com/lmmzzh) · [MIT License](LICENSE)

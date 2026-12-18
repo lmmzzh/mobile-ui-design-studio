@@ -44,3 +44,7 @@ flexible: wrap long places, give a sync warning space above saved entries
 The **Saved list** and **Sync issue** views keep Add in the same place while the warning reduces list height. Carry that relationship into recovery and check that the last record can scroll clear of the action. **First visit** introduces a new entry. **No matches** keeps the query and offers Clear search. Use populated views to judge list density.
 
 When applying a profile, reconcile it with the user's selected frame, current components and supported behavior. Treat missing values as open decisions. Preserve the host's scaling and map to its semantic styles. Explain the most important adaptation. For a different product, use its own copy, palette and assets. Keep internal screenshots, identifiers, comments and customer data out of public examples.
+
+## From observation to feedback
+
+A screen pattern may justify a local design decision without being anyone's personal preference. If asked to review corrections or remember a rule, use [design feedback](learn-taste.md). Keep isolated choices local and identify exceptions before proposing reuse.

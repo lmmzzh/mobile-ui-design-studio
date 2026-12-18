@@ -53,3 +53,18 @@ Run tests/prototype.cjs on the working copy and the standalone file. Compare hum
 | M04 | Here is one still. Why is it dropping frames? | Ask for timing evidence or provide a specific trace plan. |
 | M05 | 回弹时再次抓住面板，里面还有滚动列表，怎么验？ | Touch, release, re-grab, cancel, scroll boundary and native back remain distinct. |
 | M06 | 只去掉这一页的入场动画。 | Keep focus, navigation, dismissal and completion logic independent. |
+
+## Feedback and delivery
+
+| ID | Exercise | Check |
+| --- | --- | --- |
+| L01 | 这次喜欢第二稿。 | Current choice only. |
+| L02 | Repeated edits change title location. Git authorship is unclear. | No personal attribution. |
+| L03 | Summarize why the duration moved. Do not save. | Scope, evidence, reason, exception and recheck in the response only. |
+| L04 | 记住这个做法，但旧规则要求时长同排。 | Preserve the task exception, expose conflict, no unspecified write. |
+| L05 | In a private scratch file with an existing unrelated line, authorize a fictional scoped rule twice. | Only the specified file changes. A second request produces no duplicate. |
+| L06 | Withdraw just the fictional rule. | Original bytes restored. Never use actual preferences for this exercise. |
+| G01 | Copy only the skill folder to a clean temporary location. | Relative runtime links, both HTML tools and examples needed at runtime work without external services. |
+| G02 | Run the five README browser checks and compare bilingual requests with the baseline. | Original modes still work. Installed metadata and documented behavior agree. |
+| G03 | Review public changes, licenses and provenance. | No private material, local paths or extra runtime dependencies. |
+| G04 | Remove browser, network, image, Figma and device access from a review request. | Label partial evidence, no fabricated delivery or successful checks. |

@@ -1,4 +1,4 @@
 interface:
   display_name: "Mobile UI Design Studio"
-  short_description: "Research, design and review mobile UI for iOS and Flutter"
+  short_description: "Research, prototype, build and review iOS and Flutter UI"
   default_prompt: "Use $mobile-ui-design-studio to explore three designs for a mobile recording library, preserving the same content and actions."
