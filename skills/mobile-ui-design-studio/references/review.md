@@ -4,6 +4,14 @@ For a text-only report, label the symptom as user-reported, distinguish suspecte
 
 For fidelity, match content, viewport, text size, safe areas, theme and state. For transitions, vary just the state where possible. Identify unmatched conditions such as a keyboard opening or a different crop. With one screenshot, assess hierarchy, readability and interaction cues. Avoid asserting exact point values, runtime behavior or accessibility semantics from an image alone.
 
+Read only the relevant checks for a reported failure:
+
+- Long values, clipped digits or crowded controls → [data stress](stress-test.md)
+- Late content, shifting controls or lost reading position → [layout stability](layout-stability.md)
+- Rapid taps, reversal or out-of-order updates → [interruption](interruption.md)
+
+Put blocked tasks, accidental actions, lost exits or duplicate effects first, followed by broken state or reading context, then polish. For each include location, input, evidence, impact, suspected cause, smallest fix and recheck. Stop at findings for review-only requests.
+
 ## Review in this order
 
 1. **Task** — can a new user identify the main action, current state and path back? Flag hidden close, consent, price, renewal, restore and destructive actions first.

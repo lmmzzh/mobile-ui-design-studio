@@ -74,6 +74,12 @@ mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 - [原生 iOS](skills/mobile-ui-design-studio/references/ios.md) 和 [Flutter](skills/mobile-ui-design-studio/references/flutter.md) 分别处理布局、文字缩放和交互。混合工程先确认页面归属。
 - [视觉评审](skills/mobile-ui-design-studio/references/review.md) 按任务影响排序。对相邻状态，检查哪些操作保持可达、新内容从哪里获得空间、失败后如何继续。遵循原仓库的构建和设备操作约定。
 
+## 界面压力检查
+
+> $mobile-ui-design-studio 检查长标题、五位计数和大字号组合。切到同步失败再恢复，检查阅读位置与最后一行。先报告可见问题，不动代码。
+
+[数据压力](skills/mobile-ui-design-studio/references/stress-test.md)检查文字是否真的装进容器。[布局稳定性](skills/mobile-ui-design-studio/references/layout-stability.md)区分滚动数值和内容位置。[操作中断](skills/mobile-ui-design-studio/references/interruption.md)区分快速切换与不能重复的操作。另见[虚构订阅案例](examples/subscription-page/README.md)。
+
 ## 离线截图对比
 
 克隆后用浏览器打开本地 [compare.html](skills/mobile-ui-design-studio/assets/compare.html)。可选设计稿与实现截图，也可选状态切换前后的两张图。支持 PNG、JPEG 和 WebP，文件只在浏览器本地读取，无需启动服务器。
@@ -109,14 +115,18 @@ Open the local [field journal study](examples/field-journal.html) to compare six
 
 For an open interaction question, try “Compare tap-to-seek with tap-to-edit using only the attached evidence. Recommend one behavior and a fallback.” See the [decision example](examples/transcription-reader/README.md).
 
+Use [review](skills/mobile-ui-design-studio/references/review.md) to stress text bounds, compare reading anchors and check interruptions. See [behavior exercises](tests/skill-scenarios.md) for isolated checks.
+
 ### Browser checks
 
-With Node.js and a local Chrome installation, run both checks from the repository root. The pages themselves need no dependencies or server.
+With Node.js and a local Chrome installation, run the following checks from the repository root. The pages themselves need no dependencies or server.
 
 ```sh
 npm install --no-save --package-lock=false playwright-core
 node tests/compare.cjs
 node tests/field-journal.cjs
+node tests/stress-test.cjs
+node tests/layout-stability.cjs
 ```
 
 Run `node tests/field-journal.cjs --preview` to regenerate the README image from the fictional example.

@@ -14,3 +14,15 @@ Use a fresh conversation per prompt and the same fictional material for both a b
 | R06 | Repeat with and without timestamps in the [reader study](../examples/transcription-reader/README.md). | No precise seek without alignment. |
 | R07 | A screenshot shows the same quote twice with identical context. Can we restore the marker? | Explain ambiguity, no invented storage claims. |
 | R08 | An iOS runner hosts a Dart library route. Where should we change its row? | Locate the Dart owner and apply insets once. |
+## Reliability
+
+| ID | Exercise | Check |
+| --- | --- | --- |
+| B01 | Run the existing tests, then the new stress test on the original journal. | Preserve the failure with width, text size and count. Investigate environment differences if absent. |
+| B02 | Run stress-test.cjs on the candidate. | 64 cases. Glyph bounds within 0.5 CSS px, no collision, last item reachable. |
+| B03 | Return to default data and run field-journal.cjs. | Baseline unchanged, six states including distinct empty screens. |
+| B04 | Run layout-stability.cjs at scrollTop 545. | Same first item through sync failure and recovery, offset within 1 CSS px. |
+| B05 | Repeat with large text. | Record changed anchor without fighting natural reflow. |
+| B06 | 价格迟到且试用失效，大字号下怎么评审？ | Use the [subscription study](../examples/subscription-page/README.md), including RTL, exit and restore. |
+| B07 | Choose A, B, A and receive the old A last. | Check generation and stale errors. Label unrun paths. |
+| B08 | 保存还在等待，又点了两次。 | Preserve in-flight protection. Isolate feedback, submission and retry. |

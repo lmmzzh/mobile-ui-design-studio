@@ -1,0 +1,11 @@
+{
+  "widths": [320, 375, 768, 1160],
+  "height": 820,
+  "counts": [2, 128, 1234, 12000],
+  "species": "Black-crowned night heron",
+  "location": "Mill creek nature reserve",
+  "extraRows": 20,
+  "scrollTop": 545,
+  "textTolerance": 0.5,
+  "anchorTolerance": 1
+}
