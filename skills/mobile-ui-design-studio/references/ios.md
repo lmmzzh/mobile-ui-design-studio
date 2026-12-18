@@ -19,3 +19,5 @@ Check deployment target, navigation container, presentation style and the existi
 Aim for at least 44 × 44 pt interactive areas on iOS. Check VoiceOver order, action names and state, Reduce Motion, large Dynamic Type, dark appearance and right-to-left layout where supported. A small visible glyph may have a generous hit area without changing its optical alignment.
 
 Use the project-approved scheme and build method. Check the actual device target, configuration and diagnostics. Where launch is reserved for the user, review supplied screenshots or available previews and identify any unverified runtime behavior.
+
+Give immediate input feedback while the result is pending. Keep a visible cancel or recovery path where supported. Preserve the relationship between a trigger and its destination, including focus on return. Check the same task with enlarged type and screen reader navigation.

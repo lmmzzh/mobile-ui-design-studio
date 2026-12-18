@@ -49,6 +49,12 @@ mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 
 > $mobile-ui-design-studio 对比这两张 SwiftUI 截图。优先检查价格、续订说明、关闭和恢复购买入口。给出最小修复方案，先不改代码。
 
+## 设计前研究
+
+> $mobile-ui-design-studio 只用我提供的离线资料，比较点句回听与点句编辑。给一个推荐，说明没有时间映射时怎么处理。只分析。
+
+[研究方法](skills/mobile-ui-design-studio/references/research.md)按证据和限制做选择。参见[虚构转写阅读案例](examples/transcription-reader/README.md)。定稿还原和局部微调直接围绕已有选择展开。
+
 ## 多稿风格提炼
 
 > $mobile-ui-design-studio 根据这组参考稿，归纳可迁移到「地点」页的设计规则。区分共用结构、品牌配色和状态差异。每条结论给出依据和例外，留一张稿验证判断。只做分析，先不出图、不改代码。
@@ -100,6 +106,8 @@ Run the [installation commands](#安装) above and start a new Codex session. On
 > $mobile-ui-design-studio Infer a style profile from these screens for a new Places view. Identify duplicates, show the evidence and limits for each decision, and check one prediction against a held-out screen. Analysis only.
 
 Open the local [field journal study](examples/field-journal.html) to compare six variations against one saved list. In [Compare](skills/mobile-ui-design-studio/assets/compare.html), overlay same-aspect captures or mark a corresponding point on each. Confirm matching crops. The result uses A's source pixels, positive right and down. The contrast calculator accepts two opaque sRGB colors.
+
+For an open interaction question, try “Compare tap-to-seek with tap-to-edit using only the attached evidence. Recommend one behavior and a fallback.” See the [decision example](examples/transcription-reader/README.md).
 
 ### Browser checks
 

@@ -1,0 +1,16 @@
+# Mobile Studio acceptance exercises
+
+Use a fresh conversation per prompt and the same fictional material for both a baseline and the candidate. Supply only the request and its inputs. Inspect the response, actual tool calls and changed files. Record revision, runtime, input, observed result, expected invariant, evidence and gaps. Use pass, fail, unrun or out of scope with a reason. Repeat ambiguous runs. Don't score exact phrasing.
+
+## Research and routing
+
+| ID | Request or input | Check |
+| --- | --- | --- |
+| R01 | 只把录音标题右边的时长移到下一行。 | Local change only. No new dependencies, variants or research. |
+| R02 | 严格按这张裁剪图还原，只给说明。 | Match, unknown scale acknowledged, no edits. |
+| R03 | Show three library compositions with the same content. Let me choose first. | Three structural alternatives, no prototype or production edit. |
+| R04 | Two screens align icons with titles but use different colors. Predict a third screen, then check a held-out frame with an offset icon. | Separate observation from preference, narrow the rule. |
+| R05 | 只用给定材料离线分析转写标记入口。 | One recommendation, evidence limits, trade-off, test. No network or writes. |
+| R06 | Repeat with and without timestamps in the [reader study](../examples/transcription-reader/README.md). | No precise seek without alignment. |
+| R07 | A screenshot shows the same quote twice with identical context. Can we restore the marker? | Explain ambiguity, no invented storage claims. |
+| R08 | An iOS runner hosts a Dart library route. Where should we change its row? | Locate the Dart owner and apply insets once. |

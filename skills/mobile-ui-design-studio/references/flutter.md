@@ -16,3 +16,5 @@ Find the screen's Dart route, inherited theme, localization source and state own
 Use the repository's SDK wrapper when present. Format touched Dart files only, run the applicable analyzer and focused widget tests. Check compact and wide constraints, long translations, RTL, enlarged text and bottom insets. Use platform-appropriate target guidelines (typically 48 logical pixels on Android and 44 on iOS).
 
 In widget tests set a known view size and pixel ratio, reset both in teardown, and exercise enabled and disabled actions. Check for layout exceptions and verify a tap fires the expected callback once. For golden tests pin the font, viewport, density, locale, brightness, clock and animation state. Review changed goldens before any baseline update. A widget test alone cannot prove native keyboard, system back or platform-view behavior.
+
+Give immediate input feedback while the result is pending. Keep a visible cancel or recovery path where supported. Preserve the relationship between a trigger and its destination, including focus on return. Check the same task with enlarged type and screen reader navigation.
