@@ -1,6 +1,6 @@
 ---
 name: mobile-ui-design-studio
-description: "Design, implement or critique mobile screens in UIKit, SwiftUI and Flutter. Use for original UI concepts, Figma or screenshot matching, visual polish and cross-platform consistency. 适用于 iOS 与 Flutter 的页面设计、效果图、设计稿还原和截图评审。"
+description: "Design, implement or critique mobile screens in UIKit, SwiftUI and Flutter. Use for original concepts, Figma or screenshot matching, visual polish, extracting a style profile, and consistency across states and platforms. 适用于 iOS 与 Flutter 的页面设计、效果图、设计稿还原、多稿风格提炼、跨状态检查和截图评审。"
 ---
 # Mobile UI Design Studio
 
@@ -8,10 +8,11 @@ Answer in the user's language. Identify the **screen, user task, visual source o
 
 ## Choose the deliverable
 
+- **Profile** — when asked to infer a style across screens, compare product families or reuse a supplied profile, read [style profiling](references/style-profile.md). Separate shared rules, brand choices and state changes. For analysis alone, return the profile and stop. When a new screen is requested, carry the applicable decisions into the requested mode.
 - **Explore** — with an open brief, offer three genuinely different compositions by default. Follow the requested count. Use [art direction](references/directions.md). If an image tool is available and visuals are wanted, produce the actual frames. Otherwise offer a rendered mockup where possible, or label text-only specifications clearly. A request for concepts, a review or a choice before implementation ends before production edits.
 - **Match** — for a selected concept, Figma node or supplied screenshot, read [reference matching](references/match.md). Preserve its hierarchy, copy, icons and spacing. Skip the three alternatives. Resolve conflicts in favor of the user's explicit changes and real platform constraints.
 - **Build or refine** — if implementation is requested, follow the selected direction. With no selection gate, choose the best fit, state the choice briefly and proceed. For a local fix keep the surrounding screen intact. Read only the applicable stack guide below.
-- **Review** — use [visual review](references/review.md) on the supplied evidence. Prioritize findings and give verifiable fixes. If the user also requests changes, implement and recheck the scoped fixes.
+- **Review** — use [visual review](references/review.md). For a sequence, compare the same task before and after each meaningful change. Prioritize findings and give verifiable fixes. If the user also requests changes, implement and recheck the scoped fixes.
 
 ## One design across platforms
 

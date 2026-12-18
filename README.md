@@ -1,7 +1,7 @@
 # Mobile UI Design Studio
 
 **给 Codex 的移动端设计技能，支持 UIKit、SwiftUI 与 Flutter。**
-[English](#english) · [技能入口](skills/mobile-ui-design-studio/SKILL.md) · [离线截图对比](#离线截图对比) · [MIT](LICENSE)
+[English](#english) · [技能入口](skills/mobile-ui-design-studio/SKILL.md) · [多稿风格提炼](#多稿风格提炼) · [离线截图对比](#离线截图对比) · [MIT](LICENSE)
 
 同一个录音库，用户打开它时，第一件事是找文件、接着听，还是想起上次说了什么？这个问题决定了三套不同的首页布局。
 
@@ -27,7 +27,9 @@ mkdir -p "$(dirname "$dest")"
 mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 ```
 
-如果目标目录已经存在，命令会停止复制。重新打开 Codex 会话，输入 `$mobile-ui-design-studio`。提示词可以用中文或英文。生成图片需要宿主提供图像生成工具，读取 Figma 节点需要对应访问权限，也可以直接提供截图。
+如果目标目录已经存在，命令会停止复制。要先试用仓库中的版本，可在提示词里直接指定本地的 `skills/mobile-ui-design-studio/SKILL.md` 路径。
+
+安装后重新打开 Codex 会话，输入 `$mobile-ui-design-studio`。提示词可以用中文或英文。生成图片需要宿主提供图像生成工具，读取 Figma 节点需要对应访问权限，也可以直接提供截图。
 
 ## 从一个真实任务开始
 
@@ -47,16 +49,32 @@ mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 
 > $mobile-ui-design-studio 对比这两张 SwiftUI 截图。优先检查价格、续订说明、关闭和恢复购买入口。给出最小修复方案，先不改代码。
 
+## 多稿风格提炼
+
+> $mobile-ui-design-studio 根据这组参考稿，归纳可迁移到「地点」页的设计规则。区分共用结构、品牌配色和状态差异。每条结论给出依据和例外，留一张稿验证判断。只做分析，先不出图、不改代码。
+
+用浏览器打开本地 [Field journal 示例](examples/field-journal.html)。A 固定展示五条虚构的观鸟记录，B 可切换同步失败、恢复、搜索无结果、首次使用、大字号和另一套配色。列表超出可用空间时可以滚动，屏内操作仅作示意。
+
+![观鸟日志的正常状态与同步失败状态。警告出现在列表上方，底部新增按钮保持原位。](examples/field-journal.png)
+
+可以先看同步失败，再切到恢复。警告占用了列表空间，重试紧邻提示，新增入口保持原位。滚到最后一条，检查地名和数量能否完整露出。换到 Clay 配色时，记录顺序、文字换行和按钮位置都应保持一致。
+
+[风格提炼指南](skills/mobile-ui-design-studio/references/style-profile.md) 附有可复制到提示词里的配置示例。可以只指定一项偏好，例如保留现有品牌色，沿用参考稿的分组方式。公开示例请使用虚构数据和有权发布的素材。
+
 ## 如何工作
 
 - [设计探索](skills/mobile-ui-design-studio/references/directions.md) 让不同方案在信息组织和首要任务上拉开差距。指定单一方向或已有定稿时，直接进入对应流程。
 - [设计稿还原](skills/mobile-ui-design-studio/references/match.md) 区分设计尺寸、截图像素、平台逻辑尺寸和安全区。
 - [原生 iOS](skills/mobile-ui-design-studio/references/ios.md) 和 [Flutter](skills/mobile-ui-design-studio/references/flutter.md) 分别处理布局、文字缩放和交互。混合工程先确认页面归属。
-- [视觉评审](skills/mobile-ui-design-studio/references/review.md) 按任务影响排序，标明可见证据、推测和验证条件。遵循原仓库的构建和设备操作约定。
+- [视觉评审](skills/mobile-ui-design-studio/references/review.md) 按任务影响排序。对相邻状态，检查哪些操作保持可达、新内容从哪里获得空间、失败后如何继续。遵循原仓库的构建和设备操作约定。
 
 ## 离线截图对比
 
-克隆后用浏览器打开 [compare.html](skills/mobile-ui-design-studio/assets/compare.html) 的本地文件，选择设计稿和实际截图。支持 PNG、JPEG 和 WebP。相同比例可切换并排与透明度叠加，比例不同仅并排展示。文件在浏览器本地读取，无需启动服务器。
+克隆后用浏览器打开本地 [compare.html](skills/mobile-ui-design-studio/assets/compare.html)。可选设计稿与实现截图，也可选状态切换前后的两张图。支持 PNG、JPEG 和 WebP，文件只在浏览器本地读取，无需启动服务器。
+
+- **叠加**　相同比例可调整 B 图透明度。比例不同仅并排展示。
+- **测位移**　确认视口和裁切一致，分别点选同一个控件的中心，或输入各自的原图坐标。结果为 B 相对 A 的位移，按 A 图像素计，向右和向下为正。导出倍率未知时保留像素单位。
+- **文字对比度**　直接输入两种不透明的六位 sRGB 色值即可计算。渐变要分别检查文字背后的不同位置，半透明颜色先求出合成后的值。
 
 ## 代码示例
 
@@ -73,12 +91,26 @@ flutter test
 
 ## English
 
-Mobile UI Design Studio helps Codex explore visual directions, match references, implement screens and critique screenshots in UIKit, SwiftUI and Flutter. The illustration shows three original concepts for the same recording library. The code samples demonstrate one responsive heading shared across platforms.
+Mobile UI Design Studio helps Codex explore visual directions, match references, implement screens and critique screenshots in UIKit, SwiftUI and Flutter. The [style profile guide](skills/mobile-ui-design-studio/references/style-profile.md) separates recurring decisions from brand choices and state changes. It includes an optional, editable brief.
 
 Run the [installation commands](#安装) above and start a new Codex session. Only the skill directory is required. Image generation and direct Figma access depend on your host tools. The offline comparison page works independently in a browser.
 
 > $mobile-ui-design-studio Review these two screenshots of our Flutter paywall. Focus on the German price at large text sizes. Report visible issues, likely causes and concrete rechecks. Leave the code untouched.
 
-For contributors, [the browser smoke test](tests/compare.cjs) runs with Node.js, Playwright Core and local Chrome. From the repository root run `npm install --no-save --package-lock=false playwright-core` followed by `node tests/compare.cjs`.
+> $mobile-ui-design-studio Infer a style profile from these screens for a new Places view. Identify duplicates, show the evidence and limits for each decision, and check one prediction against a held-out screen. Analysis only.
+
+Open the local [field journal study](examples/field-journal.html) to compare six variations against one saved list. In [Compare](skills/mobile-ui-design-studio/assets/compare.html), overlay same-aspect captures or mark a corresponding point on each. Confirm matching crops. The result uses A's source pixels, positive right and down. The contrast calculator accepts two opaque sRGB colors.
+
+### Browser checks
+
+With Node.js and a local Chrome installation, run both checks from the repository root. The pages themselves need no dependencies or server.
+
+```sh
+npm install --no-save --package-lock=false playwright-core
+node tests/compare.cjs
+node tests/field-journal.cjs
+```
+
+Run `node tests/field-journal.cjs --preview` to regenerate the README image from the fictional example.
 
 Created by [lmmzzh](https://github.com/lmmzzh) · [MIT License](LICENSE)
