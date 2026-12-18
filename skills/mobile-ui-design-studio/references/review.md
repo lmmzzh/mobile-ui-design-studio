@@ -43,3 +43,7 @@ Use [the offline comparison page](../assets/compare.html) with approved PNG, JPE
 Check small text against its actual surface. The color tool accepts two opaque sRGB values. Resolve translucent layers first. On a gradient, check the least legible area behind the text. A single pair cannot establish contrast across the whole screen.
 
 Give each material finding a location, visible evidence, user impact, smallest fix and recheck condition. For example, "At 320 logical pixels the duration overlaps the final word. Stack it below the title at this width. Recheck with the longest translation at large text." Label suspected causes as hypotheses. After a fix, compare again where possible and state what remains unobserved.
+
+## Review motion only where relevant
+
+Use [motion checks](motion.md) for actual transitions, gesture or performance concerns. Group repeated failures by shared component and fix the common cause first. Distinguish a brief confirmation from an actionable error that should stay near the failed action. Confirm that reduced motion and early dismissal preserve the next step.

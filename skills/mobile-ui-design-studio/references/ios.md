@@ -21,3 +21,7 @@ Aim for at least 44 × 44 pt interactive areas on iOS. Check VoiceOver order, ac
 Use the project-approved scheme and build method. Check the actual device target, configuration and diagnostics. Where launch is reserved for the user, review supplied screenshots or available previews and identify any unverified runtime behavior.
 
 Give immediate input feedback while the result is pending. Keep a visible cancel or recovery path where supported. Preserve the relationship between a trigger and its destination, including focus on return. Check the same task with enlarged type and screen reader navigation.
+
+## Native motion checks
+
+For custom transitions, apply [motion checks](motion.md). In UIKit exercise interactive cancellation, a nested scroll view at its edge, cell reuse during updates and the system back gesture. In SwiftUI check view identity and task cancellation when switching quickly. Scope animation to the changing state. Check Reduce Motion and focus after a sheet is dismissed. Compare the same interaction on device with Instruments if profiling is authorized. Keep timing and haptic claims separate from browser observations.

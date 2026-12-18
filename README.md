@@ -84,7 +84,7 @@ mkdir "$dest" && cp -R skills/mobile-ui-design-studio/. "$dest/"
 
 > $mobile-ui-design-studio 检查长标题、五位计数和大字号组合。切到同步失败再恢复，检查阅读位置与最后一行。先报告可见问题，不动代码。
 
-[数据压力](skills/mobile-ui-design-studio/references/stress-test.md)检查文字是否真的装进容器。[布局稳定性](skills/mobile-ui-design-studio/references/layout-stability.md)区分滚动数值和内容位置。[操作中断](skills/mobile-ui-design-studio/references/interruption.md)区分快速切换与不能重复的操作。另见[虚构订阅案例](examples/subscription-page/README.md)。
+[数据压力](skills/mobile-ui-design-studio/references/stress-test.md)检查文字是否真的装进容器。[布局稳定性](skills/mobile-ui-design-studio/references/layout-stability.md)区分滚动数值和内容位置。[操作中断](skills/mobile-ui-design-studio/references/interruption.md)区分快速切换与不能重复的操作。使用[动效评审](skills/mobile-ui-design-studio/references/motion.md)检查中途反向、取消和减少动态效果。另见[虚构订阅案例](examples/subscription-page/README.md)。
 
 ## 离线截图对比
 
@@ -123,7 +123,7 @@ For an open interaction question, try “Compare tap-to-seek with tap-to-edit us
 
 Use [review](skills/mobile-ui-design-studio/references/review.md) to stress text bounds, compare reading anchors and check interruptions. See [behavior exercises](tests/skill-scenarios.md) for isolated checks.
 
-Try the [single-file prototype](skills/mobile-ui-design-studio/assets/prototype.html) locally. Compare Find, Resume and Recall with the same content. Replay with slow responses or missing excerpts. All playback and saves are simulated. See the [trial guide](skills/mobile-ui-design-studio/references/prototype.md).
+Try the [single-file prototype](skills/mobile-ui-design-studio/assets/prototype.html) locally. Compare Find, Resume and Recall with the same content. Replay with slow responses or missing excerpts. Try opening the details panel, dismissing it early and reopening it. Repeat with Less motion. All playback and saves are simulated. See the [trial guide](skills/mobile-ui-design-studio/references/prototype.md).
 
 ### Browser checks
 

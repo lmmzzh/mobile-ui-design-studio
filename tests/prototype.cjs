@@ -130,8 +130,66 @@ async function run() {
       await page.keyboard.press("Escape")
       assert.equal(await focus(), "details")
     }
+    // Seek a real browser animation to two intermediate positions. Reverse
+    // within the same frame so the sampling itself adds no elapsed time.
+    await page.emulateMedia({reducedMotion: "no-preference"})
+    await $("#reset").click()
+    for (const part of [0.3, 0.7]) {
+      const trace = await page.evaluate(fraction => {
+        const panel = document.getElementById("panel")
+        const y = () => panel.getBoundingClientRect().top
+        const open = () => document.getElementById("details").click()
+        const close = () => document.getElementById("close").click()
+        open()
+        const slide = panel.getAnimations()[0]
+        const duration = slide.effect.getTiming().duration
+        slide.currentTime = duration * fraction
+        const before = y()
+        close()
+        const reversing = y()
+        const closing = slide.playbackRate < 0
+        slide.currentTime = duration * fraction / 2
+        const halfway = y()
+        open()
+        return {before, reversing, closing, halfway, reopened: y(), opening: slide.playbackRate > 0}
+      }, part)
+      assert.ok(trace.closing && trace.opening && trace.halfway > trace.before, JSON.stringify(trace))
+      assert.ok(Math.abs(trace.before - trace.reversing) < 0.5, JSON.stringify(trace))
+      assert.ok(Math.abs(trace.halfway - trace.reopened) < 0.5, JSON.stringify(trace))
+      await $("#close").click()
+      await $("#panel").waitFor({state: "hidden"})
+      assert.equal(await focus(), "details")
+    }
+
+    // Also run at normal speed, ending the burst with the panel open.
+    await $("#details").click()
+    await $("#panel").evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    await page.evaluate(() => {
+      for (const id of ["close", "details", "close", "details"]) document.getElementById(id).click()
+    })
+    assert.equal(await focus(), "close")
+    await page.keyboard.press("Escape")
+    await $("#panel").waitFor({state: "hidden"})
+    assert.ok(await $("#shade").isHidden())
+    assert.equal(await focus(), "details")
+    assert.equal(await $("#library").evaluate(el => el.inert), false)
+
+    for (const source of ["system", "setting"]) {
+      if (source === "system") await page.emulateMedia({reducedMotion: "reduce"})
+      else {
+        await page.emulateMedia({reducedMotion: "no-preference"})
+        await $("#reduce").check()
+      }
+      await $("#details").click()
+      assert.equal(await $("#panel").evaluate(el => el.getAnimations().length), 0)
+      assert.equal(await focus(), "close")
+      await page.keyboard.press("Escape")
+      assert.ok(await $("#panel").isHidden())
+      assert.ok(await $("#shade").isHidden())
+      assert.equal(await focus(), "details")
+    }
     assert.deepEqual(errors, [])
-    console.log("PASS · offline prototype, 9 task paths, retained state, race order, guarded save, reset, keyboard and RTL")
+    console.log("PASS · offline prototype, 9 task paths, retained state, race order, guarded save, reset, keyboard, RTL, interruption and reduced motion")
   } finally { await browser.close() }
 }
 run().catch(error => { console.error(error); process.exitCode = 1 })

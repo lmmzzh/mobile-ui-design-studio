@@ -322,6 +322,48 @@ function choose(id) {
   })
 }
 
+// The UI owns intent and focus. Motion only changes presentation.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+let panelOpen = false
+let slide
+function settlePanel() {
+  if (slide) {
+    slide.cancel()
+    slide = null
+  }
+  $("panel").hidden = !panelOpen
+}
+function present(open, immediate = false) {
+  const panel = $("panel")
+  panelOpen = open
+  $("library").inert = open
+  panel.inert = !open
+  $("shade").hidden = !open
+  if (open) panel.hidden = false
+  if (immediate || reduced.matches || $("reduce").checked || !panel.animate) {
+    settlePanel()
+    return
+  }
+  // play() at a completed endpoint would restart from the other end.
+  if (slide && (open ? slide.currentTime >= 260 : slide.currentTime <= 0)) {
+    settlePanel()
+    return
+  }
+  if (!slide) {
+    slide = panel.animate(
+      [{transform: "translateY(100%)"}, {transform: "translateY(0)"}],
+      {duration: 260, easing: "ease-in-out", fill: "both"}
+    )
+    slide.currentTime = open ? 0 : 260
+    slide.onfinish = event => {
+      if (slide === event.target && slide.playState === "finished") settlePanel()
+    }
+  }
+  slide.playbackRate = open ? 1 : -1
+  slide.play()
+}
+reduced.addEventListener("change", settlePanel)
+$("reduce").onchange = settlePanel
 function showPanel(trigger) {
   returnTo = trigger
   const take = trigger === $("record")
@@ -334,19 +376,21 @@ function showPanel(trigger) {
     saveTarget = target
   }
   $("save").textContent = take ? "Simulate save" : "Save marker"
-  $("library").inert = true
-  $("shade").hidden = $("panel").hidden = false
+  present(true)
   $("close").focus()
 }
-function dismiss() {
-  if ($("panel").hidden) return
-  $("library").inert = false
-  $("shade").hidden = $("panel").hidden = true
-  if (phone.contains(document.activeElement) || document.activeElement === document.body) returnTo.focus()
+function dismiss(immediate = false) {
+  if (!panelOpen) {
+    if (immediate) settlePanel()
+    return
+  }
+  const restore = phone.contains(document.activeElement) || document.activeElement === document.body
+  present(false, immediate)
+  if (restore) returnTo.focus({preventScroll: true})
 }
-$("close").onclick = $("shade").onclick = dismiss
+$("close").onclick = $("shade").onclick = () => dismiss()
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !$("panel").hidden) { e.preventDefault(); dismiss() }
+  if (e.key === "Escape" && panelOpen) { e.preventDefault(); dismiss() }
 })
 $("record").onclick = () => showPanel($("record"))
 $("details").onclick = () => showPanel($("details"))
@@ -368,7 +412,7 @@ $("save").onclick = () => {
 }
 
 function layout(next) {
-  dismiss()
+  dismiss(true)
   mode = next
   phone.dataset.mode = mode
   for (const button of modes) button.setAttribute("aria-pressed", button.textContent === mode)
@@ -376,7 +420,7 @@ function layout(next) {
   drawRows(true)
 }
 function changeData(reset = false) {
-  dismiss()
+  dismiss(true)
   stop()
   loadVersion++
   saveVersion++

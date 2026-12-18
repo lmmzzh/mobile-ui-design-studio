@@ -18,3 +18,7 @@ Use the repository's SDK wrapper when present. Format touched Dart files only, r
 In widget tests set a known view size and pixel ratio, reset both in teardown, and exercise enabled and disabled actions. Check for layout exceptions and verify a tap fires the expected callback once. For golden tests pin the font, viewport, density, locale, brightness, clock and animation state. Review changed goldens before any baseline update. A widget test alone cannot prove native keyboard, system back or platform-view behavior.
 
 Give immediate input feedback while the result is pending. Keep a visible cancel or recovery path where supported. Preserve the relationship between a trigger and its destination, including focus on return. Check the same task with enlarged type and screen reader navigation.
+
+## Native motion checks
+
+For [motion checks](motion.md), inspect which gesture recognizer wins at scroll boundaries and preserve platform back behavior. Check controller disposal, cancellation and focus with animations disabled. Use the app's accessibility settings and verify Semantics on the target platform. For performance compare UI and raster work in the same profile build on a representative device. A debug preview or widget test cannot establish production frame pacing.
