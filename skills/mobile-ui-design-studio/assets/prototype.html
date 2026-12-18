@@ -203,6 +203,7 @@ function drawRows(keepAnchor = false) {
       note.append(clear)
     }
     entries.append(note)
+    syncPlayer()
     return
   }
   if (mode === "Resume" && active()) {
@@ -268,8 +269,9 @@ function syncPlayer() {
   $("seek").value = item.position
   $("seek").disabled = !ready
   $("details").disabled = !ready
-  $("status").textContent = state === "error" ? "Could not load. Retry to continue." :
+  const message = state === "error" ? "Could not load. Retry to continue." :
     ready ? (playback ? "Playing · simulated" : "Paused") : "Loading…"
+  if ($("status").textContent !== message) $("status").textContent = message
   for (const button of [$("play"), $("heroPlay")]) {
     if (!button) continue
     button.disabled = state === "loading"
@@ -294,7 +296,7 @@ function togglePlayback() {
     const item = active()
     if (item.position >= item.duration) item.position = 0
     playback = setInterval(() => {
-      item.position++
+      item.position = Math.min(item.position + 1, item.duration)
       if (item.position >= item.duration) stop()
       syncPlayer()
     }, 1000)
@@ -440,7 +442,6 @@ function changeData(reset = false) {
   state = "ready"
   $("query").value = ""
   drawRows()
-  syncPlayer()
 }
 function environment() {
   phone.classList.toggle("large", $("large").checked)
@@ -449,7 +450,12 @@ function environment() {
   phone.dir = $("rtl").checked ? "rtl" : "ltr"
 }
 $("play").onclick = togglePlayback
-$("seek").oninput = () => { active().position = Number($("seek").value); syncPlayer() }
+$("seek").oninput = () => {
+  const item = active()
+  item.position = Number($("seek").value)
+  if (item.position === item.duration) stop()
+  syncPlayer()
+}
 $("query").oninput = () => drawRows()
 for (const button of modes) button.onclick = () => layout(button.textContent)
 $("options").onchange = event => {
