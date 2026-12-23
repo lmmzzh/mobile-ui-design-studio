@@ -1,7 +1,18 @@
 # Mobile UI Design Studio
 
-**给 Codex 的移动端设计技能，支持 UIKit、SwiftUI 与 Flutter。**
-[English](#english) · [技能入口](skills/mobile-ui-design-studio/SKILL.md) · [多稿风格提炼](#多稿风格提炼) · [离线截图对比](#离线截图对比) · [MIT](LICENSE)
+**让 Codex 为同一个移动页面做出三种可点的布局，再用真实截图检查实现。** 支持 UIKit、SwiftUI 和 Flutter。
+
+[**在线试用 ↗**](https://lmmzzh.github.io/mobile-ui-design-studio/) · [安装 Skill](#安装) · [查看实测对照](examples/badge-review/) · [English](#english) · [MIT](LICENSE)
+
+[![22 秒演示，切换查找、续播和回顾布局，再看观鸟日志的四位计数如何超出徽标。点击在线试用。](examples/studio-zh.gif)](https://lmmzzh.github.io/mobile-ui-design-studio/)
+
+无需安装即可 [切换三套录音库](https://lmmzzh.github.io/mobile-ui-design-studio/prototype.html) · [叠加两张示例截图](https://lmmzzh.github.io/mobile-ui-design-studio/compare.html) · [试用六种界面状态](https://lmmzzh.github.io/mobile-ui-design-studio/journal.html)
+
+**列表没有横向滚动，数字就一定放得下吗？** 在观鸟日志旧版中，64 组输入都没有让列表横向溢出。按 Skill 指南检查数字本身，36 组越过了徽标边缘。调整 CSS 后，同条件复测为 0 组。[看前后截图与复现脚本](examples/badge-review/)。
+
+演示由两套虚构数据的浏览器实测画面编排而成。内部设计稿请使用[离线截图对比](#离线截图对比)。查看[技能入口](skills/mobile-ui-design-studio/SKILL.md)或[多稿风格提炼](#多稿风格提炼)。
+
+## 同一批录音，三种首页
 
 同一个录音库，用户打开它时，第一件事是找文件、接着听，还是想起上次说了什么？这个问题决定了三套不同的首页布局。
 
@@ -117,6 +128,18 @@ flutter test
 
 ## English
 
+**Design a mobile screen three ways, try the interactions and inspect the result with Codex.** For UIKit, SwiftUI and Flutter.
+
+[**Open the demos ↗**](https://lmmzzh.github.io/mobile-ui-design-studio/) · [Install](#安装) · [Before and after](examples/badge-review/#english) · [MIT](LICENSE)
+
+[![22-second walkthrough of three recording layouts and a count that overflows its badge. Open the interactive demos.](examples/studio-en.gif)](https://lmmzzh.github.io/mobile-ui-design-studio/)
+
+[Try three layouts](https://lmmzzh.github.io/mobile-ui-design-studio/prototype.html) · [Overlay sample captures](https://lmmzzh.github.io/mobile-ui-design-studio/compare.html) · [Explore six journal states](https://lmmzzh.github.io/mobile-ui-design-studio/journal.html)
+
+**The list fits. Do the digits?** On the old Field Journal page, none of 64 inputs overflowed the list. Following the Skill’s text-boundary check revealed 36 badge overflows. After a CSS fix, the same matrix found zero. [See the captures and reproduce the checks](examples/badge-review/#english).
+
+The walkthrough uses browser captures from two fictional examples. Use the offline comparison tool for private screenshots.
+
 Mobile UI Design Studio helps Codex explore visual directions, match references, implement screens and critique screenshots in UIKit, SwiftUI and Flutter. The [style profile guide](skills/mobile-ui-design-studio/references/style-profile.md) separates recurring decisions from brand choices and state changes. It includes an optional, editable brief.
 
 Run the [installation commands](#安装) above and start a new Codex session. Only the skill directory is required. Image generation and direct Figma access depend on your host tools. The offline comparison page works independently in a browser.
@@ -148,6 +171,15 @@ node tests/field-journal.cjs
 node tests/stress-test.cjs
 node tests/layout-stability.cjs
 node tests/prototype.cjs
+```
+
+With full Git history, replay the [badge comparison](examples/badge-review/#english). To preview the public demos, build into an empty temporary directory. Only the Pages build preloads the two fictional screenshots. The offline Skill stays independent.
+
+```sh
+node tests/badge-review.cjs
+out=$(mktemp -d)
+node site/build.cjs "$out"
+node tests/pages.cjs "$out"
 ```
 
 Run `node tests/field-journal.cjs --preview` to regenerate the README image from the fictional example.
