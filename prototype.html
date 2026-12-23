@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Recording library · Mobile UI Design Studio</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #e8eae5; color: #1b312c; font: 16px/1.45 system-ui,sans-serif; overflow-wrap: anywhere }
+button, input, select { font: inherit; color: inherit; min-width: 0; max-width: 100%; accent-color: var(--accent,#145644) }
+button, select, summary { cursor: pointer }
+button { background: none; border: 0; padding: 0; min-height: 44px; font-weight: 620 }
+button:hover { text-decoration: underline; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid #ce7124; outline-offset: 2px }
+h1,h2,h3,p { margin: 0 }
+[hidden] { display: none !important }
+main { display: grid; grid-template-columns: 302px minmax(0, 410px); gap: clamp(32px,7vw,106px); justify-content: center; align-items: center; padding: 32px 20px; min-height: 100vh }
+aside { min-width: 0 }
+.brand,.tag { text-transform: uppercase; font-size: .72em; letter-spacing: .12em; font-weight: 740 }
+.brand { display: flex; align-items: center; gap: 10px; color: #335f50 }
+.brand svg { width: 32px; height: 32px }
+h1 { font: 44px/1.07 Georgia,serif; letter-spacing: -.045em; margin: 16px 0 10px }
+aside p { font-size: 14px; color: #486058 }
+nav { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; background: #d9dfd8; padding: 4px; border-radius: 14px; margin: 20px 0 12px }
+nav button { border-radius: 10px; font-size: 14px }
+nav button[aria-pressed=true] { background: #164d40; color: white }
+#trade { min-height: 4.35em }
+details { border-block: 1px solid #b9c6bb; margin: 18px 0 10px }
+summary { padding: 13px 0; font-weight: 650; font-size: 15px }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 2px 0 14px }
+.options label { font-size: 13px; font-weight: 580; min-width: 0 }
+select { display: block; width: 100%; margin-top: 4px; background: #f8f9f5; border: 1px solid #c2cec4; border-radius: 8px; padding: 6px; height: 40px }
+.check { display: flex; gap: 5px; align-items: center; min-height: 34px }
+.check input { width: 17px; height: 17px; flex-shrink: 0 }
+.actions { display: flex; gap: 10px; margin: 14px 0 }
+.actions button { flex: 1; font-size: 14px; border: 1px solid #94aa9c; border-radius: 12px }
+aside small { display: block; color: #486058 }
+#phone {
+  --paper: #fffdf6; --ink: #1a302a; --quiet: #52635c; --line: #dedfd7; --soft: #f1f1e9;
+  --accent: #125640; --on: white; --warm: #ffe8cb; --warm-ink: #713012;
+  color: var(--ink); background: var(--paper); border-radius: 32px; box-shadow: 0 20px 44px #22393119,0 0 0 1px #1a302a18;
+  justify-self: center; width: 100%; min-width: 0; height: clamp(640px,90vh,796px); overflow: hidden;
+  display: flex; flex-direction: column; position: relative; isolation: isolate
+}
+#phone.dark { --paper: #192923; --ink: #f6f7eb; --quiet: #bacbc2; --line: #44584d; --soft: #263c32; --accent: #b4efc7; --on: #113825; --warm: #50361f; --warm-ink: #ffdfb6; color-scheme: dark }
+#phone.large { font-size: 21px }
+#phone.compact { max-width: 320px }
+#library { display: flex; flex-direction: column; min-height: 0; flex: 1 }
+header { padding: 24px 20px 9px }
+header div,.pair,.transport,.foot { display: flex; align-items: center; gap: 10px; justify-content: space-between }
+h2 { font: 700 2.1em/1.14 Georgia,serif; letter-spacing: -.045em }
+#record { display: inline-flex; align-items: center; gap: 6px; font-size: .84em; color: var(--warm-ink); background: var(--warm); border-radius: 30px; padding: 0 12px }
+#record::before { content: ""; border-radius: 50%; width: 11px; height: 11px; background: #dd5827; flex: none }
+#query { display: block; width: 100%; border: 0; border-radius: 13px; background: var(--soft); padding: 10px 14px; font-size: 1em; margin-top: 15px; min-height: 44px }
+#query::placeholder { color: var(--quiet); opacity: 1 }
+#entries { padding: 0 20px 16px; overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0 }
+.tag, .muted { color: var(--quiet) }
+.tag { display: block; margin: 15px 0 7px }
+.row { width: 100%; text-align: start; border-bottom: 1px solid var(--line); display: flex; gap: 12px; padding: 15px 0; align-items: center }
+.row[aria-pressed=true] { color: var(--accent) }
+.row[aria-pressed=true] .art { background: var(--accent); color: var(--on) }
+.art { display: flex; gap: 2px; border-radius: 14px; align-items: center; justify-content: center; background: var(--soft); color: var(--quiet); width: 44px; height: 44px; flex: none }
+.art i { width: 3px; background: currentColor; border-radius: 3px }
+.copy { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px }
+.copy b { font-weight: 660; min-width: 0 }
+.muted { font-weight: 450; font-size: .85em }
+.copy .muted { width: 100% }
+time,output { font-variant-numeric: tabular-nums; font-weight: 520; font-size: .85em; white-space: nowrap }
+#phone.large .art,#phone.compact .art { display: none }
+#phone.large header div { flex-wrap: wrap }
+#player { border-top: 1px solid var(--line); padding: 12px 20px 17px; background: var(--soft) }
+.transport { justify-content: start }
+#play,#heroPlay { background: var(--accent); color: var(--on); min-width: 48px; border-radius: 40px; padding: 0 13px; font-size: .86em }
+button:disabled { opacity: .55; cursor: default; text-decoration: none }
+#details { text-align: start; font-size: .9em; flex: 1; min-width: 0 }
+#title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+#seek { width: 100%; height: 28px; margin: 0; display: block; direction: ltr }
+#status { font-size: .8em; color: var(--quiet) }
+#feature { background: var(--accent); color: var(--on); padding: 18px; border-radius: 20px; margin-top: 10px }
+#feature .tag { color: inherit; margin: 0 0 9px }
+#feature h3 { font: 1.55em/1.12 Georgia,serif }
+#heroPlay { color: var(--accent); background: var(--on) }
+#feature .pair { flex-wrap: wrap; margin-top: 15px }
+#feature progress { width: 100%; display: block; accent-color: var(--on); margin-top: 12px; height: 8px; direction: ltr }
+#phone[data-mode=Recall] .row { padding: 14px; background: var(--soft); border-radius: 14px; border: none; margin-bottom: 10px }
+#phone[data-mode=Recall] .row[aria-pressed=true] { background: var(--warm); color: var(--warm-ink) }
+.quote { width: 100%; font: 1.2em/1.3 Georgia,serif; margin-bottom: 8px }
+.empty { padding: 32px 6px; color: var(--quiet) }
+#clear,#close { color: var(--accent); padding-inline: 6px }
+#panel { position: absolute; inset: auto 0 0; z-index: 2; background: var(--paper); padding: 18px 22px 26px; border-radius: 24px 24px 0 0; max-height: 88%; overflow: auto }
+#shade { position: absolute; inset: 0; background: #071e18a8; z-index: 1 }
+#panel p { margin: 16px 0; line-height: 1.55 }
+#save { background: var(--accent); color: var(--on); padding: 10px 18px; border-radius: 14px; margin-bottom: 8px }
+#attempts { display: block; color: var(--quiet) }
+@media(max-width: 740px) {
+  main { grid-template-columns: minmax(0,410px); gap: 18px; padding: 18px 12px 24px }
+  h1 { font-size: 33px; margin: 10px 0 6px }
+  nav { margin: 12px 0 8px }
+  details { margin-top: 8px }
+  #trade { min-height: 0 }
+  #phone { height: clamp(600px,87vh,780px) }
+  header { padding: 17px 14px 9px }
+  #entries { padding-inline: 14px }
+}
+@media(max-width: 360px) {
+  .art { display: none }
+  header div { flex-wrap: wrap }
+  #player { padding: 10px 14px }
+}
+</style>
+<a href="./index.html" style="display:block;width:fit-content;padding:10px 16px;color:#164d40;font:600 14px/1.5 system-ui">← Studio · 返回首页</a><main>
+<aside>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#164d40"/><path d="M7 16v2m4-7v10m5-15v20m5-14v9m4-7v4" stroke="#c6edc7" stroke-width="2.5" stroke-linecap="round"/></svg>Mobile UI Design Studio</div>
+  <h1>Recording library</h1>
+  <p>Try the same five recordings. Search for “budget”, resume a session or find the first ferry by its excerpt.</p>
+  <nav aria-label="Layout">
+    <button aria-pressed="true">Find</button><button aria-pressed="false">Resume</button><button aria-pressed="false">Recall</button>
+  </nav>
+  <p id="trade"></p>
+  <details id="options" open>
+    <summary>Preview settings</summary>
+    <div class="options">
+      <label>Sample data<select id="data"><option>Normal</option><option>Long titles</option><option>No excerpts</option><option>Empty</option></select></label>
+      <label>Response<select id="response"><option>Instant</option><option>Slow</option><option>Fail</option></select></label>
+      <label>Width<select id="width"><option>Full</option><option>Compact</option></select></label>
+      <label>Theme<select id="theme"><option>Light</option><option>Dark</option></select></label>
+      <label class="check"><input id="large" type="checkbox">Large type</label>
+      <label class="check"><input id="rtl" type="checkbox">Right to left</label>
+      <label class="check"><input id="reduce" type="checkbox">Less motion</label>
+    </div>
+  </details>
+  <div class="actions"><button id="replay">Replay task</button><button id="reset">Reset all</button></div>
+  <small>Offline simulation · No sound, microphone or storage. Response settings apply to selections and saves.</small>
+</aside>
+<section id="phone" aria-label="Library preview">
+  <div id="library">
+    <header>
+      <div><h2>Library</h2><button id="record" aria-haspopup="dialog">Record</button></div>
+      <input type="search" id="query" aria-label="Search recordings" placeholder="Search titles or excerpts">
+    </header>
+    <div id="entries" aria-label="Recordings" role="region"></div>
+    <div id="player">
+      <div class="transport">
+        <button id="play">Play</button>
+        <button id="details" aria-haspopup="dialog"><span id="title"></span><span class="muted">View details ↑</span></button>
+        <time id="elapsed" aria-label="Position"></time>
+      </div>
+      <input id="seek" type="range" min="0" aria-label="Position in seconds">
+      <div class="foot"><span id="status" role="status"></span><time id="duration"></time></div>
+    </div>
+  </div>
+  <div id="shade" hidden></div>
+  <section id="panel" hidden role="dialog" aria-labelledby="panelTitle">
+    <div class="pair"><h3 id="panelTitle"></h3><button id="close">Close</button></div>
+    <p id="description"></p>
+    <button id="save">Save marker</button>
+    <output id="attempts" aria-live="polite"></output>
+  </section>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const library = [
+  { id: "01", title: "Field notes", day: "Today", duration: 754, position: 324, quote: "Meet at the old pier before sunrise. Bring the stereo mic for the first ferry crossing." },
+  { id: "02", title: "Studio check-in", day: "Today", duration: 497, position: 48, quote: "Leave the last hour for mixing." },
+  { id: "03", title: "Budget review", day: "Yesterday", duration: 1968, position: 135, quote: "The meeting moved to Thursday. Keep a reserve for travel." },
+  { id: "04", title: "Sound diary", day: "Monday", duration: 256, position: 31, quote: "Rain hitting the roof of the tram." },
+  { id: "05", title: "April interviews", day: "Sunday", duration: 1394, position: 70, quote: "Ask about the first year in the workshop." }
+]
+const directions = {
+  Find: "Scan recent titles and times quickly. Open a recording to read its full excerpt.",
+  Resume: "Continue from the last position. The player leaves room for fewer recent titles.",
+  Recall: "Recognize a session by its words. Longer excerpts take more space and may be missing."
+}
+const entries = $("entries")
+const phone = $("phone")
+const modes = [...document.querySelectorAll("nav button")]
+const clock = value => [Math.floor(value / 60), value % 60].map(n => String(n).padStart(2, "0")).join(":")
+let mode = "Find", items, selected, playback, loadVersion = 0, state
+let attempts, saving, saveVersion = 0, returnTo, saveTarget
+const active = () => items.find(item => item.id === selected)
+
+function element(tag, className, text) {
+  const node = document.createElement(tag)
+  node.className = className
+  if (text !== undefined) node.textContent = text
+  return node
+}
+
+function drawRows(keepAnchor = false) {
+  const top = entries.getBoundingClientRect().top
+  const anchor = keepAnchor && [...entries.querySelectorAll(".row")].find(el =>
+    el.getBoundingClientRect().bottom > top)?.dataset.id
+  entries.replaceChildren()
+  const query = $("query").value.trim().toLowerCase()
+  const rows = items.filter(r => (r.title + " " + r.quote).toLowerCase().includes(query))
+  if (!rows.length) {
+    const note = element("div", "empty", items.length ? "No matches. " : "No recordings yet. Try Record to simulate a take.")
+    if (items.length) {
+      const clear = element("button", "", "Clear search")
+      clear.id = "clear"
+      clear.onclick = () => { $("query").value = ""; drawRows(); $("query").focus() }
+      note.append(clear)
+    }
+    entries.append(note)
+    syncPlayer()
+    return
+  }
+  if (mode === "Resume" && active()) {
+    const feature = element("div", "")
+    feature.id = "feature"
+    const progress = element("progress", "")
+    progress.setAttribute("aria-label", "Playback progress")
+    const controls = element("div", "pair")
+    const resume = element("button", "")
+    resume.id = "heroPlay"
+    resume.onclick = togglePlayback
+    controls.append(resume, element("time", ""))
+    feature.append(element("span", "tag", "Continue listening"), element("h3", "", active().title), progress, controls)
+    entries.append(feature)
+  }
+  let day
+  if (mode !== "Recall") entries.append(element("span", "tag", query ? "Results" : "Recent"))
+  for (const item of rows) {
+    if (mode === "Recall" && item.day !== day) {
+      day = item.day
+      entries.append(element("span", "tag", day))
+    }
+    const row = element("button", "row")
+    row.dataset.id = item.id
+    row.setAttribute("aria-pressed", item.id === selected)
+    if (mode === "Find") {
+      const art = element("span", "art")
+      art.setAttribute("aria-hidden", "true")
+      for (let i = 1; i <= 5; i++) {
+        const bar = element("i", "")
+        bar.style.height = (6 + (Number(item.id) * i * 7) % 19) + "px"
+        art.append(bar)
+      }
+      row.append(art)
+    }
+    const copy = element("span", "copy")
+    if (mode === "Recall" && item.quote) copy.append(element("span", "quote", item.quote))
+    copy.append(element("b", "", item.title), element("time", "", clock(item.duration)))
+    if (mode !== "Recall" || !item.quote) copy.append(element("span", "muted", item.day))
+    row.append(copy)
+    row.onclick = () => choose(item.id)
+    entries.append(row)
+  }
+  entries.scrollTop = 0
+  if (anchor) {
+    const target = entries.querySelector('[data-id="' + anchor + '"]')
+    if (target && (anchor !== rows[0].id || target.getBoundingClientRect().bottom > entries.getBoundingClientRect().bottom)) {
+      entries.scrollTop += target.getBoundingClientRect().top - top
+    }
+  }
+  syncPlayer()
+}
+
+function syncPlayer() {
+  const item = active()
+  $("player").hidden = !item
+  if (!item) return
+  const ready = state === "ready"
+  $("title").textContent = item.title
+  $("elapsed").textContent = clock(item.position)
+  $("duration").textContent = clock(item.duration)
+  $("seek").max = item.duration
+  $("seek").value = item.position
+  $("seek").disabled = !ready
+  $("details").disabled = !ready
+  const message = state === "error" ? "Could not load. Retry to continue." :
+    ready ? (playback ? "Playing · simulated" : "Paused") : "Loading…"
+  if ($("status").textContent !== message) $("status").textContent = message
+  for (const button of [$("play"), $("heroPlay")]) {
+    if (!button) continue
+    button.disabled = state === "loading"
+    button.textContent = state === "error" ? "Retry" : playback ? "Pause" : button.id === "heroPlay" ? "Resume" : "Play"
+  }
+  if ($("feature")) {
+    const progress = $("feature").querySelector("progress")
+    progress.max = item.duration
+    progress.value = item.position
+    $("feature").querySelector("time").textContent = clock(item.position) + " / " + clock(item.duration)
+  }
+}
+
+function stop() {
+  clearInterval(playback)
+  playback = null
+}
+function togglePlayback() {
+  if (state === "error") return choose(selected)
+  if (playback) stop()
+  else if (state === "ready") {
+    const item = active()
+    if (item.position >= item.duration) item.position = 0
+    playback = setInterval(() => {
+      item.position = Math.min(item.position + 1, item.duration)
+      if (item.position >= item.duration) stop()
+      syncPlayer()
+    }, 1000)
+  }
+  syncPlayer()
+}
+function respond(complete) {
+  const setting = $("response").value
+  if (setting === "Instant") complete(true)
+  else setTimeout(() => complete(setting !== "Fail"), 1800)
+}
+function choose(id) {
+  const version = ++loadVersion
+  stop()
+  selected = id
+  state = "loading"
+  const focus = document.activeElement
+  drawRows(true)
+  if (focus.classList.contains("row")) entries.querySelector('[data-id="' + id + '"]').focus()
+  else if (focus.id === "play" || focus.id === "heroPlay") $("query").focus()
+  respond(ok => {
+    if (version !== loadVersion || selected !== id) return
+    state = ok ? "ready" : "error"
+    syncPlayer()
+  })
+}
+
+// The UI owns intent and focus. Motion only changes presentation.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+let panelOpen = false
+let slide
+function settlePanel() {
+  if (slide) {
+    slide.cancel()
+    slide = null
+  }
+  $("panel").hidden = !panelOpen
+}
+function present(open, immediate = false) {
+  const panel = $("panel")
+  panelOpen = open
+  $("library").inert = open
+  panel.inert = !open
+  $("shade").hidden = !open
+  if (open) panel.hidden = false
+  if (immediate || reduced.matches || $("reduce").checked || !panel.animate) {
+    settlePanel()
+    return
+  }
+  // play() at a completed endpoint would restart from the other end.
+  if (slide && (open ? slide.currentTime >= 260 : slide.currentTime <= 0)) {
+    settlePanel()
+    return
+  }
+  if (!slide) {
+    slide = panel.animate(
+      [{transform: "translateY(100%)"}, {transform: "translateY(0)"}],
+      {duration: 260, easing: "ease-in-out", fill: "both"}
+    )
+    slide.currentTime = open ? 0 : 260
+    slide.onfinish = event => {
+      if (slide === event.target && slide.playState === "finished") settlePanel()
+    }
+  }
+  slide.playbackRate = open ? 1 : -1
+  slide.play()
+}
+reduced.addEventListener("change", settlePanel)
+$("reduce").onchange = settlePanel
+function showPanel(trigger) {
+  returnTo = trigger
+  const take = trigger === $("record")
+  $("panelTitle").textContent = take ? "Simulated take" : active().title
+  $("description").textContent = take ? "A five-second demo. No microphone or file access." :
+    active().quote || active().day + " · " + clock(active().duration)
+  const target = take ? "take" : selected
+  if (target !== saveTarget) {
+    $("attempts").textContent = saving ? "Another save is pending." : ""
+    saveTarget = target
+  }
+  $("save").textContent = take ? "Simulate save" : "Save marker"
+  present(true)
+  $("close").focus()
+}
+function dismiss(immediate = false) {
+  if (!panelOpen) {
+    if (immediate) settlePanel()
+    return
+  }
+  const restore = phone.contains(document.activeElement) || document.activeElement === document.body
+  present(false, immediate)
+  if (restore) returnTo.focus({preventScroll: true})
+}
+$("close").onclick = $("shade").onclick = () => dismiss()
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && panelOpen) { e.preventDefault(); dismiss() }
+})
+$("record").onclick = () => showPanel($("record"))
+$("details").onclick = () => showPanel($("details"))
+$("save").onclick = () => {
+  if (saving) return
+  const target = saveTarget
+  const version = ++saveVersion
+  saving = true
+  attempts++
+  $("save").setAttribute("aria-disabled", "true")
+  $("attempts").textContent = "Saving… · Attempts " + attempts
+  respond(ok => {
+    if (version !== saveVersion) return
+    saving = false
+    $("save").setAttribute("aria-disabled", "false")
+    if (target !== saveTarget) { $("attempts").textContent = ""; return }
+    $("attempts").textContent = (ok ? "Saved in simulation" : "Save failed. Try again.") + " · Attempts " + attempts
+  })
+}
+
+function layout(next) {
+  dismiss(true)
+  mode = next
+  phone.dataset.mode = mode
+  for (const button of modes) button.setAttribute("aria-pressed", button.textContent === mode)
+  $("trade").textContent = directions[mode]
+  drawRows(true)
+}
+function changeData(reset = false) {
+  dismiss(true)
+  stop()
+  loadVersion++
+  saveVersion++
+  saving = false
+  attempts = 0
+  $("save").setAttribute("aria-disabled", "false")
+  $("attempts").textContent = ""
+  const sample = $("data").value
+  const previous = reset ? [] : items
+  items = sample === "Empty" ? [] : library.map(item => ({
+    ...item,
+    title: sample === "Long titles" ? item.title + " – Besprechung der Quartalsziele und Meilensteine" : item.title,
+    quote: sample === "No excerpts" ? "" : item.quote,
+    position: previous.find(r => r.id === item.id)?.position ?? item.position
+  }))
+  if (reset || !active()) selected = items[0]?.id
+  state = "ready"
+  $("query").value = ""
+  drawRows()
+}
+function environment() {
+  phone.classList.toggle("large", $("large").checked)
+  phone.classList.toggle("compact", $("width").value === "Compact")
+  phone.classList.toggle("dark", $("theme").value === "Dark")
+  phone.dir = $("rtl").checked ? "rtl" : "ltr"
+}
+$("play").onclick = togglePlayback
+$("seek").oninput = () => {
+  const item = active()
+  item.position = Number($("seek").value)
+  if (item.position === item.duration) stop()
+  syncPlayer()
+}
+$("query").oninput = () => drawRows()
+for (const button of modes) button.onclick = () => layout(button.textContent)
+$("options").onchange = event => {
+  if (event.target.id === "data") changeData()
+  environment()
+}
+$("replay").onclick = () => changeData(true)
+$("reset").onclick = () => {
+  for (const select of document.querySelectorAll("select")) select.selectedIndex = 0
+  for (const check of document.querySelectorAll('input[type="checkbox"]')) check.checked = false
+  environment()
+  changeData(true)
+  layout("Find")
+}
+$("options").open = !matchMedia("(max-width: 740px)").matches
+$("reset").click()
+</script>
+</html>

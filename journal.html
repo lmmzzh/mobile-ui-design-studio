@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Field journal · Mobile UI Design Studio</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #e6ebe4; color: #192e28; font: 16px/1.45 system-ui,sans-serif }
+main { max-width: 1160px; margin: auto; padding: 38px 28px; display: grid; gap: 28px; grid-template-columns: 260px 1fr 1fr }
+h1,h2,h3,p,figure,fieldset { margin: 0 }
+h1 { font: 44px/1.1 Georgia,serif; letter-spacing: -.045em; margin: 12px 0 }
+p { color: #445b52; font-size: 15px }
+aside { padding-right: 12px }
+.eyebrow,figcaption,legend { text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .11em }
+fieldset { min-width: 0; padding: 0; border: 0; margin: 28px 0 20px }
+legend { padding: 0 0 10px }
+.options { display: grid; gap: 4px }
+label { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; cursor: pointer; border-radius: 12px; font-weight: 540 }
+label:hover { background: #ffffff66 }
+label:has(:checked) { background: #194d3d; color: white }
+input { margin: 0; width: 16px; height: 16px; accent-color: #fcce56 }
+:focus-visible { outline: 3px solid #ba6a19; outline-offset: 3px }
+label:has(:focus-visible) { outline: 3px solid #ba6a19; outline-offset: 1px }
+#lesson { border-top: 1px solid #b7c4b9; padding-top: 16px }
+figure { min-width: 0 }
+figcaption { margin-bottom: 14px; display: flex; align-items: center; gap: 10px }
+figcaption b { background: #fff; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; letter-spacing: 0 }
+.screen {
+  --paper: #fbfaf4; --ink: #1d3028; --muted: #53655d; --line: #e3e9e1;
+  --action: #155642; --tint: #e4f1e8; --sun: #ffc948;
+  background: var(--paper); color: var(--ink); border-radius: 28px;
+  height: 686px; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 9px 24px #1733260a, 0 0 0 1px #2737250c;
+}
+.clay {
+  --paper: #fff7f1; --ink: #392421; --muted: #735950; --line: #f2e3dc;
+  --action: #903c2b; --tint: #fbe7df; --sun: #f79e61;
+}
+.top { padding: 25px 20px 14px }
+.heading { display: flex; align-items: center; justify-content: space-between }
+h2 { font: 700 34px/1.2 Georgia,serif; letter-spacing: -.04em }
+.landscape { width: 76px; color: var(--action); flex-shrink: 0 }
+.search,.add,.empty,.notice { display: flex; align-items: center; gap: 10px }
+.search { background: white; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); padding: 10px 13px; margin-top: 14px; min-height: 44px }
+.search svg,.add svg { height: 20px; width: 20px }
+.notice { font-size: 14px; background: #ffebc0; color: #583503; border-radius: 12px; padding: 9px 12px; justify-content: space-between; margin: 0 20px 10px }
+.notice b,.species { display: block; font-weight: 670 }
+.notice span { flex-shrink: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 650 }
+.entries { padding: 0 20px; flex: 1; overflow: auto; scrollbar-width: thin }
+h3 { font-size: 14px; color: var(--muted); margin: 6px 0 8px }
+ul { padding: 0 14px; list-style: none; margin: 0 0 13px; border-radius: 18px; background: white }
+li { display: flex; gap: 11px; align-items: center; min-height: 74px; padding: 12px 0 }
+li + li { border-top: 1px solid var(--line) }
+.bird { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--tint); color: var(--action) }
+.identity { min-width: 0; overflow-wrap: anywhere }
+.species { font-size: 16px; line-height: 1.28; letter-spacing: -.015em }
+.place { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.4 }
+.count { margin-inline-start: auto; flex: none; padding-inline: 5px; font-weight: 660; min-width: 28px; border-radius: 20px; background: var(--tint); color: var(--action); line-height: 28px; text-align: center }
+.large .species { font-size: 23px }
+.large .place,.large .count,.large h3 { font-size: 19px }
+.large .add,.large .search { font-size: 22px }
+.large h2 { font-size: 42px }
+.empty { flex-direction: column; text-align: center; justify-content: center; height: 100%; padding: 20px }
+.empty svg { width: 100px; color: var(--action) }
+.empty strong { font-size: 21px }
+.empty p { color: var(--muted); max-width: 240px }
+.empty span { font-weight: 650; color: var(--action); text-decoration: underline; text-underline-offset: 4px }
+footer { padding: 12px 20px 20px; border-top: 1px solid var(--line) }
+.add { border-radius: 17px; justify-content: center; color: white; background: var(--action); min-height: 54px; font-weight: 650; font-size: 17px }
+@media(max-width: 1040px) {
+  main { max-width: 840px; grid-template-columns: 1fr 1fr; padding: 20px; gap: 20px }
+  aside { grid-column: 1/-1; padding: 0 }
+  h1 { font-size: 36px; margin: 6px 0 }
+  .options { display: flex; flex-wrap: wrap }
+  label { gap: 7px; padding: 8px }
+  fieldset { margin: 14px 0 10px }
+  #lesson { padding-top: 10px }
+}
+@media(max-width: 700px) {
+  main { max-width: 440px; grid-template-columns: minmax(0,1fr); padding: 16px }
+  #baseline { order: 1 }
+  .options { display: grid; grid-template-columns: 1fr 1fr; font-size: 14px }
+}
+@media(max-width: 365px) {
+  .bird { width: 34px; height: 34px }
+  .top,.entries,footer { padding-inline: 13px }
+  .landscape { width: 56px }
+  li { gap: 7px }
+  .large .bird { display: none }
+}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hills" viewBox="0 0 92 48">
+    <circle cx="63" cy="21" r="17" fill="var(--sun)"/>
+    <path d="M2 39 Q16 21 35 30 T90 27 L90 44 H2Z" fill="var(--tint)"/>
+    <path d="M5 44 Q33 46 54 34 T90 31 V44Z" fill="currentColor"/>
+    <path d="M3 14 Q11 12 16 20 Q19 12 28 12 M24 5 Q30 5 33 10 Q35 5 41 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="robin" viewBox="0 0 48 48">
+    <path d="M18 34v5m7-6 1 6m-12 0h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path fill="currentColor" d="m4 15 10-2q7-7 14 3l13 18-10-3Q16 41 11 26l-1-9Z"/>
+    <path fill="#e78648" d="M12 16q7-8 13 2l-4 5 3 10Q11 33 12 16Z"/>
+    <path fill="white" d="M21 20q6 0 13 10-11-1-13-10Z" opacity=".58"/>
+    <circle cx="17" cy="16" r="1.6" fill="#192e28"/>
+  </symbol>
+  <symbol id="duck" viewBox="0 0 48 48">
+    <path d="M4 18h11v4H7Z" fill="#e69a27"/>
+    <path d="M11 18a6 6 0 1 1 11 3l-2 4q8 3 21-2Q39 36 25 36H14Q5 33 14 22Z" fill="currentColor"/>
+    <path d="m12 23 10 2m-3 5q6 4 15-1" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <circle cx="15.5" cy="16" r="1.3" fill="white"/>
+  </symbol>
+  <symbol id="gull" viewBox="0 0 48 48">
+    <path fill="currentColor" d="M3 11q14-1 21 12 10-8 21-5-13 2-17 11l4 7-9-4-7-8 4 1Q16 16 3 11Z"/>
+    <path d="M8 35h10m-4 4h13m6-24h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" opacity=".55"/>
+  </symbol>
+</svg>
+<a href="./index.html" style="display:block;width:fit-content;padding:10px 16px;color:#164d40;font:600 14px/1.5 system-ui">← Studio · 返回首页</a><main>
+  <aside>
+    <div class="eyebrow">Mobile UI Design Studio</div>
+    <h1>Field journal</h1>
+    <p>Compare a saved list with one variation at a time. These are static screen studies with scrollable entries.</p>
+    <fieldset>
+      <legend>Change screen B</legend>
+      <div class="options">
+        <label><input type="radio" name="variant" value="issue" checked>Sync issue</label>
+        <label><input type="radio" name="variant" value="recovered">Recovered</label>
+        <label><input type="radio" name="variant" value="none">No matches</label>
+        <label><input type="radio" name="variant" value="first">First visit</label>
+        <label><input type="radio" name="variant" value="large">Large text</label>
+        <label><input type="radio" name="variant" value="clay">Clay palette</label>
+      </div>
+    </fieldset>
+    <p id="lesson" aria-live="polite"></p>
+  </aside>
+  <figure id="baseline">
+    <figcaption><b>A</b>Saved list</figcaption>
+  </figure>
+  <figure id="variation">
+    <figcaption><b>B</b><span></span></figcaption>
+  </figure>
+</main>
+<template id="journal">
+  <div class="screen">
+    <div class="top">
+      <div class="heading">
+        <h2>Sightings</h2>
+        <svg class="landscape" viewBox="0 0 92 48" aria-hidden="true"><use href="#hills"/></svg>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>
+        </svg>
+        <span>Search birds or places</span>
+      </div>
+    </div>
+    <div class="entries" role="region" tabindex="0" aria-label="Journal entries"></div>
+    <footer>
+      <div class="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 4v16M4 12h16"/>
+        </svg>
+        Add sighting
+      </div>
+    </footer>
+  </div>
+</template>
+<script>
+const records = [
+  ['Today', 'robin', 'European robin', 'Birch trail', '08:12', 2],
+  ['Today', 'duck', 'Mallard', 'North pond', '07:35', 8],
+  ['Today', 'gull', 'Common tern', 'Old pier', '06:50', 3],
+  ['Yesterday', 'robin', 'Stonechat', 'West meadow', '18:43', 1],
+  ['Yesterday', 'duck', 'Tufted duck', 'Mill creek nature reserve', '16:21', 6]
+]
+const lessons = {
+  issue: 'The sync warning takes space from the list. Retry sits beside the issue. Can you still reach the last record and Add sighting?',
+  recovered: 'Compare with Sync issue. The warning is gone and the five saved records remain. A static pair cannot show whether the scroll position survived.',
+  none: 'The query explains why the list is empty. Keep it visible and offer a way to clear it.',
+  first: 'Show what a first record contains. The existing Add sighting action starts the task.',
+  large: 'The rows grow with the text. Inspect the long location, count and last record. Check platform text scaling separately.',
+  clay: 'Only the color roles change. Compare text, dividers and counts against the warmer surfaces. All edges should still line up.'
+}
+
+// All content is fictional and local to this file.
+function render(figure, variant) {
+  const screen = document.querySelector('#journal').content.firstElementChild.cloneNode(true)
+  screen.classList.add(variant)
+  const entries = screen.querySelector('.entries')
+  if (variant === 'issue') {
+    entries.insertAdjacentHTML('beforebegin', `
+      <div class="notice"><div><b>Sync paused</b>Saved on this device</div><span>Retry</span></div>`)
+  }
+  if (variant === 'first' || variant === 'none') {
+    const first = variant === 'first'
+    if (!first) screen.querySelector('.search span').textContent = 'Albatross'
+    entries.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${first ? 'robin' : 'gull'}"/></svg>
+      <strong>${first ? 'Your first sighting' : 'No birds found'}</strong>
+      <p>${first ? 'Record the bird, the place and how many you saw.' : 'No entries match “Albatross”.'}</p>
+      ${first ? '' : '<span>Clear search</span>'}
+    </div>`
+  } else {
+    for (const day of ['Today', 'Yesterday']) {
+      const rows = records.filter(row => row[0] === day).map(([, icon, bird, place, time, count]) => `
+        <li>
+          <svg class="bird" viewBox="0 0 48 48" aria-hidden="true"><use href="#${icon}"/></svg>
+          <div class="identity"><span class="species">${bird}</span><div class="place">${place} · ${time}</div></div>
+          <span class="count">${count}</span>
+        </li>`)
+      entries.insertAdjacentHTML('beforeend', `<h3>${day}</h3><ul>${rows.join('')}</ul>`)
+    }
+  }
+  const previous = figure.querySelector('.screen')
+  const scrollTop = previous?.querySelector('.entries').scrollTop ?? 0
+  previous?.remove()
+  figure.append(screen)
+  entries.scrollTop = scrollTop
+}
+function update() {
+  const selected = document.querySelector('input:checked')
+  const variation = document.querySelector('#variation')
+  variation.querySelector('figcaption span').textContent = selected.parentElement.textContent
+  document.querySelector('#lesson').textContent = lessons[selected.value]
+  render(variation, selected.value)
+}
+render(document.querySelector('#baseline'), 'saved')
+document.querySelector('fieldset').onchange = update
+update()
+</script>
+</html>
