@@ -17,7 +17,7 @@ header{padding:22px 0;font-size:15px;font-weight:700}
 .brand{line-height:1.15;letter-spacing:-.03em}
 .brand svg{flex:none}
 header button{border:1px solid var(--line);border-radius:40px;padding:5px 14px;font-size:14px}
-main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:5%;border-radius:28px;background:#103f35;color:#fffdf3;position:relative;overflow:hidden}
+main{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:36px 5%;border-radius:28px;background:#103f35;color:#fffdf3;position:relative;overflow:hidden}
 main:before{content:'';position:absolute;inset:0 0 0 55%;background:radial-gradient(#fff2 1px,transparent 1.3px) 0 0/16px 16px;pointer-events:none}
 article,figure{position:relative}
 small,.metric{font:650 13px/1.45 ui-monospace,monospace;letter-spacing:.04em}
@@ -31,7 +31,10 @@ figure{margin:0;min-width:0}
 .tabs button{font-weight:650;font-size:15px;border-radius:25px;padding:7px 19px}
 .tabs button[aria-pressed=true]{background:var(--gold);color:#17342d}
 .crop{aspect-ratio:288/173;border-radius:22px;overflow:hidden;background:#faf9f2}
-img{width:100%;display:block;transform:translateY(-28%)}
+.crop img{width:100%;display:block;transform:translateY(-28%)}
+.study{width:min(100%,365px);margin:24px 0 16px}
+main .device-stage{max-width:clamp(224px,30svh,312px)}
+@media(max-width:800px){.study{margin:20px auto 18px}main .device-stage{margin:8px auto 16px}}
 .metric{padding:14px 0 0;text-align:center;color:#ffe0b9}
 section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 32px}
 section a{align-items:stretch;flex-direction:column;padding:24px;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px}
@@ -44,22 +47,138 @@ footer{border-top:1px solid var(--line);padding-top:20px}
 footer a{flex:none}
 :lang(en) [lang=zh-Hans],html[lang=zh-Hans] [lang=en]{display:none}
 @media(max-width:800px){main,section{grid-template-columns:1fr;gap:18px}main{padding:26px 6%}figure{width:min(100%,450px);margin:auto}h1{margin:12px 0}section{gap:10px}section a{padding:17px}header{font-size:14px}header button{padding:5px 9px}footer{flex-wrap:wrap}.tabs button{font-size:14px;padding:7px 12px}}
+/* Scale the complete 402 × 874 canvas. The rim is outside the display. */
+.device-stage {
+  position:relative;
+  width:100%;
+  max-width:402px;
+  max-width:clamp(304px, calc(46svh - 46px), 402px);
+  aspect-ratio:402 / 874;
+  margin-inline:auto;
+  overflow:clip;
+  border-radius:14.43% / 6.64%;
+  box-shadow:0 0 0 6px #080c0c, 0 0 0 8px #98a29f, 0 0 0 9px #2b3736, 0 15px 32px #062f292b;
+}
+.device-stage > :is(#phone, .screen, .capture) {
+  position:absolute;
+  inset:0 auto auto 0;
+  width:402px;
+  max-width:none;
+  height:874px;
+  border-radius:0;
+  box-shadow:none;
+  transform-origin:top left;
+  transform:scale(var(--fit, 1));
+  padding:62px 0 34px;
+}
+.device-ui {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  user-select:none;
+  color:#090b0b;
+}
+.dark .device-ui {color:#fff}
+.device-ui .clock {position:absolute;top:19px;left:55px;font:680 17px system-ui;letter-spacing:-.45px}
+.device-ui svg {position:absolute;top:21px;right:32px;width:79px;height:17px}
+.device-ui .island {
+  position:absolute;
+  top:11px;
+  left:138px;
+  width:126px;
+  height:37px;
+  border-radius:20px;
+  background:#010101;
+}
+.device-ui .island::after {
+  content:"";
+  position:absolute;
+  right:11px;
+  top:11px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:radial-gradient(circle at 44% 45%,#243051,#090b11 45%,#15151b 70%);
+}
+.device-ui .home-bar {position:absolute;bottom:8px;left:133px;width:136px;height:5px;background:currentColor;border-radius:6px}
+
+/* Recording library. Compact narrows the content, not the device. */
+main:has(#phone) {min-height:calc(100svh - 44px);padding-block:22px 32px}
+#phone {background:linear-gradient(var(--paper) 0 calc(100% - 45px),var(--soft) calc(100% - 45px))}
+#phone header {padding:9px 19px 10px}
+#phone #entries {padding-inline:19px}
+#phone #player {padding-bottom:6px}
+#phone.compact #library {width:320px;align-self:center}
+#phone #panel {padding-bottom:42px}
+#phone #panel .pair {align-items:baseline}
+#phone #close {flex:none;white-space:nowrap}
+#phone:has(#player[hidden]) {background:var(--paper)}
+@media(max-width:740px) {
+  main:has(#phone) {padding-inline:22px;gap:28px}
+}
+@media(max-width:360px) {
+  #phone:not(.compact,.large) .art {display:flex}
+  #phone #player {padding-inline:20px}
+}
+
+/* Field journal. Always leave room for both rims and the gesture bar. */
+main:has(#baseline) {padding-block:12px 24px;gap:32px}
+figure .device-stage {max-width:clamp(304px, calc(46svh - 62px), 402px)}
+figure:has(.screen) figcaption {margin:0 auto 22px;max-width:402px}
+.screen .top {padding-top:12px}
+.screen footer {padding-bottom:8px}
+.screen .notice {margin-inline:20px}
+.screen .entries {padding-inline:20px}
+.screen .bird,.screen.large .bird {display:block;width:44px;height:44px}
+.screen .landscape {width:76px}
+.screen li {gap:11px}
+@media(max-width:700px) {
+  main:has(#baseline) {padding-inline:22px}
+}
+
+/* Keep all source pixels and the original coordinate space inside the frame. */
+.capture {background:#fbfaf4;display:flex;justify-content:center}
+.capture .frame {height:100%;width:auto;aspect-ratio:576 / 1374}
+.capture .frame img {display:block;width:auto;height:100%;box-shadow:none;border-radius:9.72% / 4.08%}
+#images.measuring .frame img {border-radius:0}
+#images.samples {gap:32px;margin:32px auto;padding-inline:10px}
+#images.samples figure {max-width:390px}
+#images.samples .device-stage {max-width:clamp(280px,34svh,402px)}
+#images.samples.layer figure:last-child .capture {background:transparent}
+#images.samples.layer figure:last-child .device-stage {box-shadow:none}
+#images.samples .pair {margin-bottom:22px}
+#images:not(.samples) :is(.device-stage,.capture) {display:contents}
+#images:not(.samples) .device-ui {display:none}
+#images:not(.samples) .frame {aspect-ratio:auto;height:auto;width:auto}
+#images:not(.samples) .frame img {width:100%;height:auto;border-radius:0}
+#images .frame img[hidden] {display:none}
+@media(max-width:620px) {
+  #images.samples:not(.layer) {flex-direction:column;align-items:center;gap:36px}
+  #images.samples:not(.layer) figure {width:100%}
+}
 </style>
 <header><div class="brand"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#164d40"/><path d="M7 16v2m4-7v10m5-15v20m5-14v9m4-7v4" stroke="#c6edc7" stroke-width="2.5" stroke-linecap="round"/></svg>Mobile UI Design Studio</div><button id="language">English</button></header>
 <main>
 <article>
-<small>FIELD JOURNAL &nbsp; / &nbsp; 320 PX</small>
+<small>FIELD JOURNAL &nbsp; / &nbsp; 402 × 874</small>
 <h1 lang="zh-Hans">列表放得下，<br><span>数字呢？</span></h1>
 <h1 lang="en">The list fits.<br><span>Do the digits?</span></h1>
-<p lang="zh-Hans">切换两张实测截图，留意浅绿色徽标里的 1234。旧版列表没有横向滚动条，末位数字却越过了徽标右缘。</p>
-<p lang="en">Switch between two browser captures. Watch 1234 in the green badge. The old list had no horizontal overflow, yet the last digit escaped.</p>
+<p lang="zh-Hans">切换两张 320 px 视口下的截图，留意徽标里的 1234。旧版列表没有横向滚动条，末位数字却越过了徽标右缘。</p>
+<p lang="en">Compare two captures from a 320 px viewport. Watch 1234 in the green badge. The old list had no horizontal overflow, yet the last digit escaped.</p>
 <a href="compare.html"><span lang="zh-Hans">叠加两张原图</span><span lang="en">Overlay the full captures</span> ↗</a>
-</article>
-<figure>
+<figure class="study">
 <div class="tabs"><button aria-pressed="true"><span lang="zh-Hans">修复前</span><span lang="en">Before</span></button><button aria-pressed="false"><span lang="zh-Hans">修复后</span><span lang="en">After</span></button></div>
-<div class="crop"><img src="before.png" alt="Field journal · 1234"></div>
+<div class="crop"><img src="before.png" alt=""></div>
 <figcaption class="metric" aria-live="polite"></figcaption>
 </figure>
+</article>
+<div class="device-stage"><div class="capture"><div class="device-ui" dir="ltr" aria-hidden="true">
+ <span class="clock">9:41</span><div class="island"></div><svg viewBox="0 0 79 17" fill="currentColor">
+ <rect x="0" y="10" width="3.5" height="5" rx="1"/><rect x="5" y="7" width="3.5" height="8" rx="1"/><rect x="10" y="4" width="3.5" height="11" rx="1"/><rect x="15" y="1" width="3.5" height="14" rx="1"/>
+ <path d="M24 5Q34 -3 44 5L41.8 7.4Q34 1 26.2 7.4ZM27.6 9Q34 3.6 40.4 9L38.2 11.3Q34 8 29.8 11.3ZM31.2 12.7Q34 10.4 36.8 12.7L34 16Z"/>
+ <rect x="50" y="2.3" width="25" height="12.4" rx="4" stroke="currentColor" stroke-width="1.2" opacity=".56" fill="none"/><rect x="52" y="4.3" width="21" height="8.4" rx="2"/><path d="M77 6.5Q80 8.5 77 10.5" opacity=".6"/></svg><div class="home-bar"></div>
+</div><div class="frame"><img src="before.png" alt="Field Journal · 1234"></div></div></div>
 </main>
 <section>
 <a href="prototype.html"><span class="bar">01 / PROTOTYPE <b>↗</b></span><strong lang="zh-Hans">试用三套录音库</strong><strong lang="en">Try three layouts</strong><span lang="zh-Hans">搜索 budget，切到 Resume 和 Recall，检查选中项和播放进度。</span><span lang="en">Search for budget. Switch to Resume and Recall. Check selection and playback position.</span></a>
@@ -75,7 +194,7 @@ let current = 0
 function show(i) {
   current = i
   tabs.forEach((el,n) => el.setAttribute('aria-pressed',n===i))
-  document.querySelector('img').src = i ? 'after.png' : 'before.png'
+  document.querySelectorAll('main img').forEach(img => { img.src = i ? 'after.png' : 'before.png' })
   const labels = root.lang === 'en' ? ['13.55 CSS px outside','5 CSS px inside'] : ['右侧越界 13.55 CSS px','右侧留白 5 CSS px']
   document.querySelector('figcaption').textContent = labels[i]
 }
@@ -87,5 +206,13 @@ function setLanguage(en) {
 tabs.forEach((el,n) => el.onclick=()=>show(n))
 language.onclick = () => setLanguage(root.lang !== 'en')
 setLanguage(!navigator.language.startsWith('zh'))
+</script>
+<script>
+  const fitDevices = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (contentRect.width) target.style.setProperty('--fit', contentRect.width / 402)
+    }
+  })
+  document.querySelectorAll('.device-stage').forEach(stage => fitDevices.observe(stage))
 </script>
 </html>

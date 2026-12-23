@@ -107,6 +107,116 @@ button:disabled { opacity: .55; cursor: default; text-decoration: none }
   header div { flex-wrap: wrap }
   #player { padding: 10px 14px }
 }
+/* Scale the complete 402 × 874 canvas. The rim is outside the display. */
+.device-stage {
+  position:relative;
+  width:100%;
+  max-width:402px;
+  max-width:clamp(304px, calc(46svh - 46px), 402px);
+  aspect-ratio:402 / 874;
+  margin-inline:auto;
+  overflow:clip;
+  border-radius:14.43% / 6.64%;
+  box-shadow:0 0 0 6px #080c0c, 0 0 0 8px #98a29f, 0 0 0 9px #2b3736, 0 15px 32px #062f292b;
+}
+.device-stage > :is(#phone, .screen, .capture) {
+  position:absolute;
+  inset:0 auto auto 0;
+  width:402px;
+  max-width:none;
+  height:874px;
+  border-radius:0;
+  box-shadow:none;
+  transform-origin:top left;
+  transform:scale(var(--fit, 1));
+  padding:62px 0 34px;
+}
+.device-ui {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  user-select:none;
+  color:#090b0b;
+}
+.dark .device-ui {color:#fff}
+.device-ui .clock {position:absolute;top:19px;left:55px;font:680 17px system-ui;letter-spacing:-.45px}
+.device-ui svg {position:absolute;top:21px;right:32px;width:79px;height:17px}
+.device-ui .island {
+  position:absolute;
+  top:11px;
+  left:138px;
+  width:126px;
+  height:37px;
+  border-radius:20px;
+  background:#010101;
+}
+.device-ui .island::after {
+  content:"";
+  position:absolute;
+  right:11px;
+  top:11px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:radial-gradient(circle at 44% 45%,#243051,#090b11 45%,#15151b 70%);
+}
+.device-ui .home-bar {position:absolute;bottom:8px;left:133px;width:136px;height:5px;background:currentColor;border-radius:6px}
+
+/* Recording library. Compact narrows the content, not the device. */
+main:has(#phone) {min-height:calc(100svh - 44px);padding-block:22px 32px}
+#phone {background:linear-gradient(var(--paper) 0 calc(100% - 45px),var(--soft) calc(100% - 45px))}
+#phone header {padding:9px 19px 10px}
+#phone #entries {padding-inline:19px}
+#phone #player {padding-bottom:6px}
+#phone.compact #library {width:320px;align-self:center}
+#phone #panel {padding-bottom:42px}
+#phone #panel .pair {align-items:baseline}
+#phone #close {flex:none;white-space:nowrap}
+#phone:has(#player[hidden]) {background:var(--paper)}
+@media(max-width:740px) {
+  main:has(#phone) {padding-inline:22px;gap:28px}
+}
+@media(max-width:360px) {
+  #phone:not(.compact,.large) .art {display:flex}
+  #phone #player {padding-inline:20px}
+}
+
+/* Field journal. Always leave room for both rims and the gesture bar. */
+main:has(#baseline) {padding-block:12px 24px;gap:32px}
+figure .device-stage {max-width:clamp(304px, calc(46svh - 62px), 402px)}
+figure:has(.screen) figcaption {margin:0 auto 22px;max-width:402px}
+.screen .top {padding-top:12px}
+.screen footer {padding-bottom:8px}
+.screen .notice {margin-inline:20px}
+.screen .entries {padding-inline:20px}
+.screen .bird,.screen.large .bird {display:block;width:44px;height:44px}
+.screen .landscape {width:76px}
+.screen li {gap:11px}
+@media(max-width:700px) {
+  main:has(#baseline) {padding-inline:22px}
+}
+
+/* Keep all source pixels and the original coordinate space inside the frame. */
+.capture {background:#fbfaf4;display:flex;justify-content:center}
+.capture .frame {height:100%;width:auto;aspect-ratio:576 / 1374}
+.capture .frame img {display:block;width:auto;height:100%;box-shadow:none;border-radius:9.72% / 4.08%}
+#images.measuring .frame img {border-radius:0}
+#images.samples {gap:32px;margin:32px auto;padding-inline:10px}
+#images.samples figure {max-width:390px}
+#images.samples .device-stage {max-width:clamp(280px,34svh,402px)}
+#images.samples.layer figure:last-child .capture {background:transparent}
+#images.samples.layer figure:last-child .device-stage {box-shadow:none}
+#images.samples .pair {margin-bottom:22px}
+#images:not(.samples) :is(.device-stage,.capture) {display:contents}
+#images:not(.samples) .device-ui {display:none}
+#images:not(.samples) .frame {aspect-ratio:auto;height:auto;width:auto}
+#images:not(.samples) .frame img {width:100%;height:auto;border-radius:0}
+#images .frame img[hidden] {display:none}
+@media(max-width:620px) {
+  #images.samples:not(.layer) {flex-direction:column;align-items:center;gap:36px}
+  #images.samples:not(.layer) figure {width:100%}
+}
 </style>
 <a href="./index.html" style="display:block;width:fit-content;padding:10px 16px;color:#164d40;font:600 14px/1.5 system-ui">← Studio · 返回首页</a><main>
 <aside>
@@ -122,7 +232,7 @@ button:disabled { opacity: .55; cursor: default; text-decoration: none }
     <div class="options">
       <label>Sample data<select id="data"><option>Normal</option><option>Long titles</option><option>No excerpts</option><option>Empty</option></select></label>
       <label>Response<select id="response"><option>Instant</option><option>Slow</option><option>Fail</option></select></label>
-      <label>Width<select id="width"><option>Full</option><option>Compact</option></select></label>
+      <label>Content width<select id="width"><option>Full</option><option>Compact</option></select></label>
       <label>Theme<select id="theme"><option>Light</option><option>Dark</option></select></label>
       <label class="check"><input id="large" type="checkbox">Large type</label>
       <label class="check"><input id="rtl" type="checkbox">Right to left</label>
@@ -132,8 +242,13 @@ button:disabled { opacity: .55; cursor: default; text-decoration: none }
   <div class="actions"><button id="replay">Replay task</button><button id="reset">Reset all</button></div>
   <small>Offline simulation · No sound, microphone or storage. Response settings apply to selections and saves.</small>
 </aside>
-<section id="phone" aria-label="Library preview">
-  <div id="library">
+<div class="device-stage"><section id="phone" aria-label="Library preview">
+  <div class="device-ui" dir="ltr" aria-hidden="true">
+ <span class="clock">9:41</span><div class="island"></div><svg viewBox="0 0 79 17" fill="currentColor">
+ <rect x="0" y="10" width="3.5" height="5" rx="1"/><rect x="5" y="7" width="3.5" height="8" rx="1"/><rect x="10" y="4" width="3.5" height="11" rx="1"/><rect x="15" y="1" width="3.5" height="14" rx="1"/>
+ <path d="M24 5Q34 -3 44 5L41.8 7.4Q34 1 26.2 7.4ZM27.6 9Q34 3.6 40.4 9L38.2 11.3Q34 8 29.8 11.3ZM31.2 12.7Q34 10.4 36.8 12.7L34 16Z"/>
+ <rect x="50" y="2.3" width="25" height="12.4" rx="4" stroke="currentColor" stroke-width="1.2" opacity=".56" fill="none"/><rect x="52" y="4.3" width="21" height="8.4" rx="2"/><path d="M77 6.5Q80 8.5 77 10.5" opacity=".6"/></svg><div class="home-bar"></div>
+</div><div id="library">
     <header>
       <div><h2>Library</h2><button id="record" aria-haspopup="dialog">Record</button></div>
       <input type="search" id="query" aria-label="Search recordings" placeholder="Search titles or excerpts">
@@ -157,7 +272,7 @@ button:disabled { opacity: .55; cursor: default; text-decoration: none }
     <output id="attempts" aria-live="polite"></output>
   </section>
 </section>
-</main>
+</div></main>
 <script>
 const $ = id => document.getElementById(id)
 const library = [
@@ -251,7 +366,7 @@ function drawRows(keepAnchor = false) {
   if (anchor) {
     const target = entries.querySelector('[data-id="' + anchor + '"]')
     if (target && (anchor !== rows[0].id || target.getBoundingClientRect().bottom > entries.getBoundingClientRect().bottom)) {
-      entries.scrollTop += target.getBoundingClientRect().top - top
+      entries.scrollTop += (target.getBoundingClientRect().top - top) * phone.offsetWidth / phone.getBoundingClientRect().width
     }
   }
   syncPlayer()
@@ -472,5 +587,13 @@ $("reset").onclick = () => {
 }
 $("options").open = !matchMedia("(max-width: 740px)").matches
 $("reset").click()
+</script>
+<script>
+  const fitDevices = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (contentRect.width) target.style.setProperty('--fit', contentRect.width / 402)
+    }
+  })
+  document.querySelectorAll('.device-stage').forEach(stage => fitDevices.observe(stage))
 </script>
 </html>
