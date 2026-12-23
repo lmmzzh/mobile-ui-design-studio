@@ -17,7 +17,7 @@ header{padding:22px 0;font-size:15px;font-weight:700}
 .brand{line-height:1.15;letter-spacing:-.03em}
 .brand svg{flex:none}
 header button{border:1px solid var(--line);border-radius:40px;padding:5px 14px;font-size:14px}
-main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:5%;border-radius:28px;background:#103f35;color:#fffdf3;position:relative;overflow:hidden}
+main{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:36px 5%;border-radius:28px;background:#103f35;color:#fffdf3;position:relative;overflow:hidden}
 main:before{content:'';position:absolute;inset:0 0 0 55%;background:radial-gradient(#fff2 1px,transparent 1.3px) 0 0/16px 16px;pointer-events:none}
 article,figure{position:relative}
 small,.metric{font:650 13px/1.45 ui-monospace,monospace;letter-spacing:.04em}
@@ -31,7 +31,10 @@ figure{margin:0;min-width:0}
 .tabs button{font-weight:650;font-size:15px;border-radius:25px;padding:7px 19px}
 .tabs button[aria-pressed=true]{background:var(--gold);color:#17342d}
 .crop{aspect-ratio:288/173;border-radius:22px;overflow:hidden;background:#faf9f2}
-img{width:100%;display:block;transform:translateY(-28%)}
+.crop img{width:100%;display:block;transform:translateY(-28%)}
+.study{width:min(100%,365px);margin:24px 0 16px}
+main .device-stage{max-width:clamp(224px,30svh,312px)}
+@media(max-width:800px){.study{margin:20px auto 18px}main .device-stage{margin:8px auto 16px}}
 .metric{padding:14px 0 0;text-align:center;color:#ffe0b9}
 section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 32px}
 section a{align-items:stretch;flex-direction:column;padding:24px;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px}
@@ -48,18 +51,19 @@ footer a{flex:none}
 <header><div class="brand"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#164d40"/><path d="M7 16v2m4-7v10m5-15v20m5-14v9m4-7v4" stroke="#c6edc7" stroke-width="2.5" stroke-linecap="round"/></svg>Mobile UI Design Studio</div><button id="language">English</button></header>
 <main>
 <article>
-<small>FIELD JOURNAL &nbsp; / &nbsp; 320 PX</small>
+<small>FIELD JOURNAL &nbsp; / &nbsp; 402 × 874</small>
 <h1 lang="zh-Hans">列表放得下，<br><span>数字呢？</span></h1>
 <h1 lang="en">The list fits.<br><span>Do the digits?</span></h1>
-<p lang="zh-Hans">切换两张实测截图，留意浅绿色徽标里的 1234。旧版列表没有横向滚动条，末位数字却越过了徽标右缘。</p>
-<p lang="en">Switch between two browser captures. Watch 1234 in the green badge. The old list had no horizontal overflow, yet the last digit escaped.</p>
+<p lang="zh-Hans">切换两张 320 px 视口下的截图，留意徽标里的 1234。旧版列表没有横向滚动条，末位数字却越过了徽标右缘。</p>
+<p lang="en">Compare two captures from a 320 px viewport. Watch 1234 in the green badge. The old list had no horizontal overflow, yet the last digit escaped.</p>
 <a href="compare.html"><span lang="zh-Hans">叠加两张原图</span><span lang="en">Overlay the full captures</span> ↗</a>
-</article>
-<figure>
+<figure class="study">
 <div class="tabs"><button aria-pressed="true"><span lang="zh-Hans">修复前</span><span lang="en">Before</span></button><button aria-pressed="false"><span lang="zh-Hans">修复后</span><span lang="en">After</span></button></div>
-<div class="crop"><img src="before.png" alt="Field journal · 1234"></div>
+<div class="crop"><img src="before.png" alt=""></div>
 <figcaption class="metric" aria-live="polite"></figcaption>
 </figure>
+</article>
+<!-- device -->
 </main>
 <section>
 <a href="prototype.html"><span class="bar">01 / PROTOTYPE <b>↗</b></span><strong lang="zh-Hans">试用三套录音库</strong><strong lang="en">Try three layouts</strong><span lang="zh-Hans">搜索 budget，切到 Resume 和 Recall，检查选中项和播放进度。</span><span lang="en">Search for budget. Switch to Resume and Recall. Check selection and playback position.</span></a>
@@ -75,7 +79,7 @@ let current = 0
 function show(i) {
   current = i
   tabs.forEach((el,n) => el.setAttribute('aria-pressed',n===i))
-  document.querySelector('img').src = i ? 'after.png' : 'before.png'
+  document.querySelectorAll('main img').forEach(img => { img.src = i ? 'after.png' : 'before.png' })
   const labels = root.lang === 'en' ? ['13.55 CSS px outside','5 CSS px inside'] : ['右侧越界 13.55 CSS px','右侧留白 5 CSS px']
   document.querySelector('figcaption').textContent = labels[i]
 }
